@@ -1,0 +1,33 @@
+{
+  "project": "project.json",
+  "time": 44.567,
+  "scene": "scenes/05-cta.html",
+  "sceneIndex": 5,
+  "sceneTime": 6.533,
+  "frame": 195,
+  "transition": null,
+  "audio": null,
+  "range": null,
+  "marks": [
+    {
+      "id": "6d53fd6a-3868-4320-bfd4-60ab81697ca0",
+      "n": 1,
+      "note": "",
+      "time": 44.567,
+      "scene": "scenes/05-cta.html",
+      "sceneIndex": 5,
+      "sceneTime": 6.533,
+      "frame": 195,
+      "transition": null,
+      "box": null,
+      "point": {
+        "x": 870,
+        "y": 493
+      },
+      "stroke": null,
+      "range": null,
+      "image": "selection/1.png",
+      "project": "project.json"
+    }
+  ]
+}

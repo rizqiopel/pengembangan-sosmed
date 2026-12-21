@@ -1,0 +1,38 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-before.html",
+    "scenes/03-ptf.html",
+    "scenes/04-after.html",
+    "scenes/05-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 5.86,
+      "volume": 0.18
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 14.2,
+      "volume": 0.18
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 30.44,
+      "volume": 0.18
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 37.89,
+      "volume": 0.18
+    }
+  ]
+}

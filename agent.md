@@ -77,12 +77,12 @@ Workspace ini sudah terhubung langsung ke **Repliz Public API** menggunakan kred
 ---
 
 ## 5. Strategi & Status Saat Ini (per 21 Des 2026)
-- **Tahap Aktif:** **Minggu 1 (22–28 Des 2026) sudah terjadwal (12 dari 15 konten).**
-  - **Sudah terjadwal di Repliz (status `pending`):**
-    - 7 post harian Threads (`@elekngganteng`, T1–T7, 22–28 Des)
-    - 3 post LinkedIn (`Ahmad Syarifuddin`, L1–L3, 23/25/28 Des)
-    - 2 Carousel Instagram (`@elekngganteng`, IG1 Sel 22 Des 16:00 WIB `6b28c88825c17c5a79cd9182` & IG3 Kam 24 Des 16:00 WIB `6b28c888e0ad182b2414d9c0` — via GitHub Raw)
-  - **Sisa Minggu 1 (butuh rekaman video):** 3 Reels IG (IG2, IG4, IG5 — naskah siap di `draf_konten_minggu_1.md`) dan lead magnet di `konten/minggu_1/paket_gratis_10_prompt_dan_sheets.md`.
+- **Tahap Aktif:** **Minggu 1 (22–28 Des 2026) 100% terjadwal di Repliz (15 dari 15 konten, status `pending`).**
+  - **7 post harian Threads** (`@elekngganteng`, T1–T7, 22–28 Des)
+  - **3 post LinkedIn** (`Ahmad Syarifuddin`, L1–L3, 23/25/28 Des)
+  - **2 Carousel Instagram** (`@elekngganteng`, IG1 Sel 22 Des 16:00 WIB & IG3 Kam 24 Des 16:00 WIB — via GitHub Raw)
+  - **3 Reels Instagram** (`@elekngganteng`, IG2 Rab 23 Des 19:00 WIB, IG4 Jum 25 Des 19:00 WIB, IG5 Sen 28 Des 19:00 WIB — dirender via motlab + VO AI `id-ID-ArdiNeural`, di-host di GitHub Raw)
+  - **Lead magnet siap kirim:** `konten/minggu_1/paket_gratis_10_prompt_dan_sheets.md` (untuk CTA komen `"MAU"`).
 - **Rumus Sub-Niche Terkunci:**
   - **IG & Threads (`@elekngganteng`):** *Tips AI (Gemini/ChatGPT/Claude), Google Sheets/Apps Script & tools kerja gratis + untuk pemula, guru, admin/staf & UMKM + sudut unik: bahasa santai, langsung praktik, tanpa istilah teknis ribet (dari praktisi AI Builder & Gemini Certified Educator).*
   - **LinkedIn (`Ahmad Syarifuddin`):** *Otomasi alur kerja (Apps Script, Web App, AI Agent) + untuk pemilik UMKM, pengelola lembaga/instansi & profesional + sudut unik: studi kasus nyata, solusi hemat biaya, & praktik AI yang aman (mengarah ke `rizqiopel.my.id`).*

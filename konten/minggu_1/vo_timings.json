@@ -1,0 +1,111 @@
+{
+  "reels_ig2_prompt_ptf": {
+    "total": 44.57,
+    "vo_wav_dur": 44.57,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 5.71,
+        "scene_dur": 6.01,
+        "start": 0.0,
+        "text": "Jawaban AI kamu masih kaku dan ketahuan banget hasil copas? Ternyata ini salahnya."
+      },
+      {
+        "slug": "02-before",
+        "voice_dur": 8.04,
+        "scene_dur": 8.34,
+        "start": 6.01,
+        "text": "Kebanyakan orang cuma ngetik satu kalimat, misalnya: buatkan surat undangan rapat. Ya wajar kalau hasilnya datar dan generik."
+      },
+      {
+        "slug": "03-ptf",
+        "voice_dur": 15.94,
+        "scene_dur": 16.24,
+        "start": 14.35,
+        "text": "Coba pakai rumus P T F setiap kali nulis prompt. P, Peran: AI jadi siapa. T, Target dan Konteks: untuk siapa dan tujuannya apa. F, Format: mau tabel, poin, atau maksimal satu halaman."
+      },
+      {
+        "slug": "04-after",
+        "voice_dur": 7.15,
+        "scene_dur": 7.45,
+        "start": 30.59,
+        "text": "Begitu tiga hal ini masuk, hasilnya langsung rapi, sopan, lengkap dengan tabel jadwal, dan tinggal pakai."
+      },
+      {
+        "slug": "05-cta",
+        "voice_dur": 5.93,
+        "scene_dur": 6.53,
+        "start": 38.04,
+        "text": "Simpan video ini biar nanti tinggal contek rumusnya. Follow buat tips AI praktis tiap minggu!"
+      }
+    ]
+  },
+  "reels_ig4_data_aman": {
+    "total": 36.95,
+    "vo_wav_dur": 36.95,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 5.26,
+        "scene_dur": 5.56,
+        "start": 0.0,
+        "text": "Stop! Jangan pernah ketik tiga data ini ke ChatGPT atau Gemini."
+      },
+      {
+        "slug": "02-three-data",
+        "voice_dur": 15.07,
+        "scene_dur": 15.37,
+        "start": 5.56,
+        "text": "Pertama, identitas pribadi asli seperti NIK, nomor KK, alamat rumah, dan nomor HP. Kedua, password, API key, dan data mutasi keuangan. Ketiga, dokumen rahasia kantor atau lembaga tanpa izin."
+      },
+      {
+        "slug": "03-solution",
+        "voice_dur": 10.85,
+        "scene_dur": 11.15,
+        "start": 20.93,
+        "text": "Solusinya gampang: samarkan dulu pakai nama dummy seperti Siswa A atau Klien Satu. Atau cukup minta AI buatkan rumus dan template-nya saja, lalu isi data aslinya secara offline."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 4.27,
+        "scene_dur": 4.87,
+        "start": 32.08,
+        "text": "Share video ini ke teman kerja atau grup kantor biar sama-sama aman pakai AI!"
+      }
+    ]
+  },
+  "reels_ig5_paket_gratis": {
+    "total": 32.82,
+    "vo_wav_dur": 32.82,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 5.14,
+        "scene_dur": 5.44,
+        "start": 0.0,
+        "text": "Biar kerjaan minggu depan nggak bikin lembur lagi, saya bikinin satu paket gratis buat kamu."
+      },
+      {
+        "slug": "02-sheets-preview",
+        "voice_dur": 6.6,
+        "scene_dur": 6.9,
+        "start": 5.44,
+        "text": "Isinya pertama, template Google Sheets rekap tugas harian yang sudah ada ringkasan otomatis plus skrip auto-timestamp."
+      },
+      {
+        "slug": "03-prompts-preview",
+        "voice_dur": 12.96,
+        "scene_dur": 13.26,
+        "start": 12.34,
+        "text": "Kedua, sepuluh prompt AI siap pakai buat admin, guru, dan UMKM. Mulai dari bikin surat resmi, ringkas rapat, sampai bikin rumus Sheets. Tinggal copy dan ganti bagian dalam kurung."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 6.62,
+        "scene_dur": 7.22,
+        "start": 25.6,
+        "text": "Mau paket gratisnya? Follow akun ini dan komen MAU di bawah, nanti link-nya langsung saya kirim ke DM!"
+      }
+    ]
+  }
+}

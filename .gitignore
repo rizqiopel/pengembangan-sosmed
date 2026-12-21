@@ -9,6 +9,12 @@ peta_niche_cuan_creator_senja.md
 
 # File sementara & cache
 konten/**/_html/
+konten/**/_stills/
+konten/**/_sfx_lib/
+konten/**/_segs/
+**/.motlab/
+*.wav
+*.mp3
 __pycache__/
 *.pyc
 .DS_Store

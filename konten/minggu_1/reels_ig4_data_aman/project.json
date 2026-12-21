@@ -1,0 +1,32 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-three-data.html",
+    "scenes/03-solution.html",
+    "scenes/04-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 5.41,
+      "volume": 0.18
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 20.78,
+      "volume": 0.18
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 31.93,
+      "volume": 0.18
+    }
+  ]
+}
