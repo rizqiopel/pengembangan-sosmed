@@ -1,0 +1,15 @@
+# Secrets & environment
+.env
+.env.*
+
+# E-book referensi pihak ketiga (jangan dipublikasikan ke repo publik)
+*.pdf
+pabrik_cuan_dari_konten_creator_senja.md
+peta_niche_cuan_creator_senja.md
+
+# File sementara & cache
+konten/**/_html/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
