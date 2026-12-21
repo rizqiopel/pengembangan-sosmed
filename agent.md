@@ -48,7 +48,9 @@ Workspace ini sudah terhubung langsung ke **Repliz Public API** menggunakan kred
   ```
   *(Untuk post teks tanpa media, gunakan `"medias": []`. Field opsional: `topic`, `meta`, `additionalInfo`, `replies`.)*
 
-- **Catatan Media & Storage:** Endpoint `/public/storage/file/init` mengembalikan `402 upgrade to get more storage` pada paket Repliz saat ini. Untuk menjadwalkan post bergambar/carousel/video via API, gunakan **URL publik HTTPS eksternal** (misalnya GitHub Raw seperti `https://raw.githubusercontent.com/<user>/<repo>/main/...`).
+- **Catatan Media & Storage:** Endpoint `/public/storage/file/init` mengembalikan `402 upgrade to get more storage` pada paket Repliz saat ini. Untuk menjadwalkan post bergambar/carousel/video via API, gunakan **URL publik HTTPS GitHub Raw** dari repo proyek ini:
+  - **Repo GitHub (Publik):** `https://github.com/rizqiopel/pengembangan-sosmed`
+  - **Base URL Raw:** `https://raw.githubusercontent.com/rizqiopel/pengembangan-sosmed/main/`
 
 ---
 
@@ -75,9 +77,12 @@ Workspace ini sudah terhubung langsung ke **Repliz Public API** menggunakan kred
 ---
 
 ## 5. Strategi & Status Saat Ini (per 21 Des 2026)
-- **Tahap Aktif:** **Minggu 1 (22–28 Des 2026) sudah berjalan.**
-  - **Sudah terjadwal di Repliz (10 post teks, status `pending`):** 7 post harian Threads (`@elekngganteng`, T1–T7, 22–28 Des) + 3 post LinkedIn (`Ahmad Syarifuddin`, L1–L3, 23/25/28 Des).
-  - **Aset siap upload (belum terjadwal di Repliz):** 2 Carousel IG (12 slide PNG di `konten/minggu_1/ig1_gemini_educator/` & `ig3_sheets_automation/`), 3 naskah Reels IG di `draf_konten_minggu_1.md`, dan 1 lead magnet di `konten/minggu_1/paket_gratis_10_prompt_dan_sheets.md`.
+- **Tahap Aktif:** **Minggu 1 (22–28 Des 2026) sudah terjadwal (12 dari 15 konten).**
+  - **Sudah terjadwal di Repliz (status `pending`):**
+    - 7 post harian Threads (`@elekngganteng`, T1–T7, 22–28 Des)
+    - 3 post LinkedIn (`Ahmad Syarifuddin`, L1–L3, 23/25/28 Des)
+    - 2 Carousel Instagram (`@elekngganteng`, IG1 Sel 22 Des 16:00 WIB `6b28c88825c17c5a79cd9182` & IG3 Kam 24 Des 16:00 WIB `6b28c888e0ad182b2414d9c0` — via GitHub Raw)
+  - **Sisa Minggu 1 (butuh rekaman video):** 3 Reels IG (IG2, IG4, IG5 — naskah siap di `draf_konten_minggu_1.md`) dan lead magnet di `konten/minggu_1/paket_gratis_10_prompt_dan_sheets.md`.
 - **Rumus Sub-Niche Terkunci:**
   - **IG & Threads (`@elekngganteng`):** *Tips AI (Gemini/ChatGPT/Claude), Google Sheets/Apps Script & tools kerja gratis + untuk pemula, guru, admin/staf & UMKM + sudut unik: bahasa santai, langsung praktik, tanpa istilah teknis ribet (dari praktisi AI Builder & Gemini Certified Educator).*
   - **LinkedIn (`Ahmad Syarifuddin`):** *Otomasi alur kerja (Apps Script, Web App, AI Agent) + untuk pemilik UMKM, pengelola lembaga/instansi & profesional + sudut unik: studi kasus nyata, solusi hemat biaya, & praktik AI yang aman (mengarah ke `rizqiopel.my.id`).*
