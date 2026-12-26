@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-chaos.html",
+    "scenes/03-master-tab.html",
+    "scenes/04-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 7.93,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 15.24,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 25.88,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/thud.wav",
+      "start": 2.3,
+      "volume": 0.32
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 9.55,
+      "volume": 0.22
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 19.46,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 26.75,
+      "volume": 0.24
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>B1-IG3 Master Tab</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+const { ease, spring, prog, lerp, clamp } = await import('/__motlab/motion.js');
+const { camera } = await import('/__motlab/camera.js');
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
+const cv = document.querySelector('#c'), ctx = cv.getContext('2d');
+cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+
+const outCubic = ease.outCubic;
+const outBack = ease.outBack;
+const inOutCubic = ease.inOutCubic;
+
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function wrapLines(g, text, maxW) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (g.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(g, text, x, y, maxW, lineH, align = 'left') {
+  g.textAlign = align;
+  const lines = wrapLines(g, text, maxW);
+  lines.forEach((ln, i) => g.fillText(ln, x, y + i * lineH));
+  return lines.length * lineH;
+}
+
+function drawDarkBg(g, accentRgba) {
+  g.fillStyle = '#111318';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const rg = g.createRadialGradient(W * 0.5, 360, 40, W * 0.5, 360, 760);
+  rg.addColorStop(0, accentRgba);
+  rg.addColorStop(1, 'rgba(17,19,24,0)');
+  g.fillStyle = rg;
+  g.fillRect(-120, -120, W + 240, H + 240);
+}
+
+function drawLightBg(g, warm = false) {
+  g.fillStyle = warm ? '#F5F2EA' : '#F2F5F9';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  // Subtle warm top wash
+  const lg = g.createLinearGradient(0, 0, 0, 520);
+  lg.addColorStop(0, warm ? '#EDE8DA' : '#E6EEF8');
+  lg.addColorStop(1, warm ? 'rgba(245,242,234,0)' : 'rgba(242,245,249,0)');
+  g.fillStyle = lg;
+  g.fillRect(-120, -120, W + 240, 640);
+}
+
+function drawTopHud(g, tag, isDark, sceneIdx, sceneCount, t, total, accentHex) {
+  // Opaque top safe-zone backdrop so zoomed world layers tuck cleanly beneath the sticky HUD
+  g.fillStyle = isDark ? 'rgba(17,19,24,0.94)' : 'rgba(242,245,249,0.95)';
+  g.fillRect(0, 0, W, 246);
+
+  // Segmented progress bar in safe top area y=150
+  const barX = 76, barW = W - 152, gap = 10;
+  const segW = (barW - gap * (sceneCount - 1)) / sceneCount;
+  for (let i = 0; i < sceneCount; i++) {
+    const sx = barX + i * (segW + gap);
+    roundRect(g, sx, 148, segW, 8, 4);
+    g.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)';
+    g.fill();
+    let p = i < sceneIdx ? 1 : (i === sceneIdx ? clamp(t / total) : 0);
+    if (p > 0) {
+      roundRect(g, sx, 148, segW * p, 8, 4);
+      g.fillStyle = accentHex;
+      g.fill();
+    }
+  }
+
+  g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  const tw = g.measureText(tag).width;
+  roundRect(g, 76, 184, tw + 40, 48, 10);
+  g.fillStyle = isDark ? 'rgba(239,68,68,0.2)' : '#DCFCE7';
+  if (!isDark && accentHex === '#0284C7') g.fillStyle = '#E0F2FE';
+  if (!isDark && accentHex === '#D97706') g.fillStyle = '#FEF3C7';
+  g.fill();
+
+  g.fillStyle = isDark ? '#FCA5A5' : accentHex;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(tag, 96, 208);
+
+  g.textAlign = 'right';
+  g.fillStyle = isDark ? 'rgba(241,245,249,0.75)' : '#475569';
+  g.font = '700 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('@elekngganteng', W - 76, 208);
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+}
+
+function drawCaptionBar(g, text, isDark, accentHex) {
+  // Left-aligned safe zone y=1485..1595, width=820 so right-side Reels icons never collide
+  const bx = 76, by = 1475, bw = 825, bh = 122;
+  roundRect(g, bx, by, bw, bh, 20);
+  g.fillStyle = isDark ? 'rgba(15,23,42,0.92)' : '#14171A';
+  g.fill();
+  g.strokeStyle = accentHex;
+  g.lineWidth = 3;
+  g.stroke();
+
+  g.fillStyle = '#F8FAFC';
+  g.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, text, bx + 26, by + 48, bw - 52, 37, 'left');
+}
+
+function drawCursor(g, x, y, clickK = 0) {
+  g.save();
+  g.translate(x, y);
+  if (clickK > 0 && clickK < 1) {
+    const r = lerp(12, 58, outCubic(clickK));
+    g.beginPath();
+    g.arc(4, 4, r, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(16, 185, 129, ${1 - clickK})`;
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  const sc = clickK > 0 && clickK < 0.35 ? 0.86 : 1.0;
+  g.scale(sc, sc);
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(0, 46);
+  g.lineTo(13, 35);
+  g.lineTo(23, 54);
+  g.lineTo(32, 49);
+  g.lineTo(22, 31);
+  g.lineTo(37, 31);
+  g.closePath();
+  g.fillStyle = '#111827';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = '#FFFFFF';
+  g.stroke();
+  g.restore();
+}
+
+const B = { ui: 0.15, moveStart: 2.3, click: 3.8, gemini: 6.3, END: 10.64 };
+window.EVENTS = [{ name: 'pop', t: B.click }, { name: 'pop', t: B.gemini }];
+
+const cam = camera({
+  width: W, height: H,
+  keys: [
+    [0, { x: W/2, y: H/2, zoom: 1.0 }],
+    [2.2, { x: W/2, y: H/2, zoom: 1.0 }],
+    [3.6, { x: 490, y: 760, zoom: 1.10 }, 'inOutCubic'],
+    [5.4, { x: 490, y: 760, zoom: 1.10 }],
+    [6.2, { x: W/2, y: H/2, zoom: 1.0 }, 'inOutCubic']
+  ]
+});
+
+function draw(g, t) {
+  cam.apply(g, t, { scale: SCALE });
+  drawLightBg(g, false);
+
+  g.save();
+  g.globalAlpha = clamp(1 - (cam.at(t).zoom - 1) / 0.06);
+  g.fillStyle = '#0F172A'; g.font = '900 50px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Solusi 2027: Cukup 1 File dengan Tab Master + Ringkasan!', 76, 300, W - 168, 60);
+  g.restore();
+
+  // Clean Google Sheets Window
+  const wy = 420, ww = W - 172, wh = 740;
+  roundRect(g, 76, wy, ww, wh, 22);
+  g.fillStyle = '#FFFFFF'; g.fill();
+  g.strokeStyle = '#CBD5E1'; g.lineWidth = 3; g.stroke();
+
+  // Window Title Bar
+  roundRect(g, 76, wy, ww, 64, 22);
+  g.fillStyle = '#0F9D58'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '800 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('⊞  Sistem_Rekap_2027 (1 File Saja Setahun)', 106, wy + 41);
+
+  // Month Selector Row inside Dashboard
+  const isFeb = t >= B.click;
+  const switchK = outCubic(prog(t, B.click, B.click + 0.55));
+
+  g.fillStyle = '#475569'; g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  g.fillText('Pilih Bulan Laporan:', 108, wy + 122);
+
+  // Dropdown Control
+  roundRect(g, 370, wy + 84, 330, 58, 12);
+  g.fillStyle = isFeb ? '#DCFCE7' : '#F1F5F9'; g.fill();
+  g.strokeStyle = isFeb ? '#059669' : '#94A3B8'; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = '#0F172A'; g.font = '900 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText(isFeb ? '📅 Februari 2027  ▾' : '📅 Januari 2027   ▾', 392, wy + 122);
+
+  // Formula Strip
+  roundRect(g, 108, wy + 162, ww - 64, 52, 10);
+  g.fillStyle = '#F8FAFC'; g.fill();
+  g.strokeStyle = '#E2E8F0'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = '#0369A1'; g.font = '700 21px Consolas, monospace';
+  g.fillText('fx =FILTER(Data_Master_2027!A:E; Bulan = D2)', 126, wy + 196);
+
+  // KPI Summary Cards that animate smoothly on click!
+  const totalTx = Math.round(lerp(128, 164, switchK));
+  const selesaiPct = Math.round(lerp(84, 96, switchK));
+  const bars = [
+    ['Administrasi Surat', lerp(0.62, 0.88, switchK), isFeb ? '74 dok' : '52 dok'],
+    ['Rekap Keuangan', lerp(0.48, 0.79, switchK), isFeb ? '58 dok' : '41 dok'],
+    ['Laporan Kegiatan', lerp(0.38, 0.65, switchK), isFeb ? '32 dok' : '35 dok'],
+  ];
+
+  // 2 KPI Boxes
+  roundRect(g, 108, wy + 236, (ww - 84)/2, 126, 16);
+  g.fillStyle = '#ECFDF5'; g.fill();
+  g.fillStyle = '#065F46'; g.font = '700 21px "Segoe UI", system-ui, sans-serif';
+  g.fillText('TOTAL DATA BULAN INI', 132, wy + 274);
+  g.font = '900 46px "Segoe UI", system-ui, sans-serif';
+  g.fillText(totalTx + ' Baris', 132, wy + 334);
+
+  roundRect(g, 128 + (ww - 84)/2, wy + 236, (ww - 84)/2, 126, 16);
+  g.fillStyle = '#EFF6FF'; g.fill();
+  g.fillStyle = '#1E40AF'; g.font = '700 21px "Segoe UI", system-ui, sans-serif';
+  g.fillText('STATUS TUNTAS', 152 + (ww - 84)/2, wy + 274);
+  g.font = '900 46px "Segoe UI", system-ui, sans-serif';
+  g.fillText(selesaiPct + '% Beres', 152 + (ww - 84)/2, wy + 334);
+
+  // Animated Horizontal Bars
+  bars.forEach((b, idx) => {
+    const by = wy + 392 + idx * 82;
+    g.fillStyle = '#1E293B'; g.font = '700 22px "Segoe UI", system-ui, sans-serif';
+    g.fillText(b[0], 108, by + 22);
+    g.textAlign = 'right';
+    g.fillStyle = '#059669'; g.font = '800 22px "Segoe UI", system-ui, sans-serif';
+    g.fillText(b[2], 76 + ww - 32, by + 22);
+    g.textAlign = 'left';
+
+    roundRect(g, 108, by + 34, ww - 64, 24, 12);
+    g.fillStyle = '#E2E8F0'; g.fill();
+    roundRect(g, 108, by + 34, (ww - 64) * b[1], 24, 12);
+    g.fillStyle = '#10B981'; g.fill();
+  });
+
+  // Bottom Sheet Tabs inside Google Sheets Window!
+  roundRect(g, 76, wy + wh - 66, ww, 66, 16);
+  g.fillStyle = '#F1F5F9'; g.fill();
+  roundRect(g, 104, wy + wh - 56, 260, 46, 10);
+  g.fillStyle = '#E2E8F0'; g.fill();
+  g.fillStyle = '#475569'; g.font = '700 21px "Segoe UI", system-ui, sans-serif';
+  g.fillText('📋 Data_Master_2027', 122, wy + wh - 25);
+
+  roundRect(g, 380, wy + wh - 56, 310, 46, 10);
+  g.fillStyle = '#FFFFFF'; g.fill();
+  g.strokeStyle = '#0F9D58'; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = '#0F9D58'; g.font = '900 21px "Segoe UI", system-ui, sans-serif';
+  g.fillText('📊 Tab_Ringkasan (Aktif)', 398, wy + wh - 25);
+
+  // Gemini helper callout
+  if (t >= B.gemini) {
+    const kg = outBack(prog(t, B.gemini, B.gemini + 0.45));
+    g.save(); g.globalAlpha = clamp(kg);
+    roundRect(g, 76, 1190, ww, 112, 18);
+    g.fillStyle = '#FEF3C7'; g.fill();
+    g.strokeStyle = '#D97706'; g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = '#92400E'; g.font = '800 26px "Segoe UI", system-ui, sans-serif';
+    g.fillText('✨ Nggak hafal rumus FILTER/QUERY? Minta Gemini buatkan!', 102, 1255);
+    g.restore();
+  }
+
+  // Animated Cursor gliding to dropdown & clicking
+  if (t >= B.moveStart && t <= B.gemini + 0.5) {
+    const moveK = inOutCubic(prog(t, B.moveStart, B.click - 0.08));
+    const cx = lerp(790, 560, moveK);
+    const cy = lerp(940, wy + 118, moveK);
+    const ck = prog(t, B.click, B.click + 0.5);
+    drawCursor(g, cx, cy, ck);
+  }
+
+  g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  drawTopHud(g, 'POLA BARU • 1 FILE MASTER', false, 2, 4, t, B.END, '#059669');
+  drawCaptionBar(g, '1 Tab Master untuk semua input + 1 Tab Ringkasan otomatis pakai rumus dari Gemini.', false, '#10B981');
+}
+
+window.TOTAL = B.END;
+window.ready = Promise.resolve();
+window.renderAt = function(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  draw(ctx, clamp(t, 0, B.END));
+};
+if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+</script></body></html>

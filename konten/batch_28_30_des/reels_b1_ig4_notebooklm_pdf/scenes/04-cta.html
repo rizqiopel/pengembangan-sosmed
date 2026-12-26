@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>B1-IG4 CTA</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+const { ease, spring, prog, lerp, clamp } = await import('/__motlab/motion.js');
+const { camera } = await import('/__motlab/camera.js');
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
+const cv = document.querySelector('#c'), ctx = cv.getContext('2d');
+cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+
+const outCubic = ease.outCubic;
+const outBack = ease.outBack;
+const inOutCubic = ease.inOutCubic;
+
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function wrapLines(g, text, maxW) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (g.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(g, text, x, y, maxW, lineH, align = 'left') {
+  g.textAlign = align;
+  const lines = wrapLines(g, text, maxW);
+  lines.forEach((ln, i) => g.fillText(ln, x, y + i * lineH));
+  return lines.length * lineH;
+}
+
+function drawDarkBg(g, accentRgba) {
+  g.fillStyle = '#111318';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const rg = g.createRadialGradient(W * 0.5, 360, 40, W * 0.5, 360, 760);
+  rg.addColorStop(0, accentRgba);
+  rg.addColorStop(1, 'rgba(17,19,24,0)');
+  g.fillStyle = rg;
+  g.fillRect(-120, -120, W + 240, H + 240);
+}
+
+function drawLightBg(g, warm = false) {
+  g.fillStyle = warm ? '#F5F2EA' : '#F2F5F9';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  // Subtle warm top wash
+  const lg = g.createLinearGradient(0, 0, 0, 520);
+  lg.addColorStop(0, warm ? '#EDE8DA' : '#E6EEF8');
+  lg.addColorStop(1, warm ? 'rgba(245,242,234,0)' : 'rgba(242,245,249,0)');
+  g.fillStyle = lg;
+  g.fillRect(-120, -120, W + 240, 640);
+}
+
+function drawTopHud(g, tag, isDark, sceneIdx, sceneCount, t, total, accentHex) {
+  // Opaque top safe-zone backdrop so zoomed world layers tuck cleanly beneath the sticky HUD
+  g.fillStyle = isDark ? 'rgba(17,19,24,0.94)' : 'rgba(242,245,249,0.95)';
+  g.fillRect(0, 0, W, 246);
+
+  // Segmented progress bar in safe top area y=150
+  const barX = 76, barW = W - 152, gap = 10;
+  const segW = (barW - gap * (sceneCount - 1)) / sceneCount;
+  for (let i = 0; i < sceneCount; i++) {
+    const sx = barX + i * (segW + gap);
+    roundRect(g, sx, 148, segW, 8, 4);
+    g.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)';
+    g.fill();
+    let p = i < sceneIdx ? 1 : (i === sceneIdx ? clamp(t / total) : 0);
+    if (p > 0) {
+      roundRect(g, sx, 148, segW * p, 8, 4);
+      g.fillStyle = accentHex;
+      g.fill();
+    }
+  }
+
+  g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  const tw = g.measureText(tag).width;
+  roundRect(g, 76, 184, tw + 40, 48, 10);
+  g.fillStyle = isDark ? 'rgba(239,68,68,0.2)' : '#DCFCE7';
+  if (!isDark && accentHex === '#0284C7') g.fillStyle = '#E0F2FE';
+  if (!isDark && accentHex === '#D97706') g.fillStyle = '#FEF3C7';
+  g.fill();
+
+  g.fillStyle = isDark ? '#FCA5A5' : accentHex;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(tag, 96, 208);
+
+  g.textAlign = 'right';
+  g.fillStyle = isDark ? 'rgba(241,245,249,0.75)' : '#475569';
+  g.font = '700 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('@elekngganteng', W - 76, 208);
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+}
+
+function drawCaptionBar(g, text, isDark, accentHex) {
+  // Left-aligned safe zone y=1485..1595, width=820 so right-side Reels icons never collide
+  const bx = 76, by = 1475, bw = 825, bh = 122;
+  roundRect(g, bx, by, bw, bh, 20);
+  g.fillStyle = isDark ? 'rgba(15,23,42,0.92)' : '#14171A';
+  g.fill();
+  g.strokeStyle = accentHex;
+  g.lineWidth = 3;
+  g.stroke();
+
+  g.fillStyle = '#F8FAFC';
+  g.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, text, bx + 26, by + 48, bw - 52, 37, 'left');
+}
+
+function drawCursor(g, x, y, clickK = 0) {
+  g.save();
+  g.translate(x, y);
+  if (clickK > 0 && clickK < 1) {
+    const r = lerp(12, 58, outCubic(clickK));
+    g.beginPath();
+    g.arc(4, 4, r, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(16, 185, 129, ${1 - clickK})`;
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  const sc = clickK > 0 && clickK < 0.35 ? 0.86 : 1.0;
+  g.scale(sc, sc);
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(0, 46);
+  g.lineTo(13, 35);
+  g.lineTo(23, 54);
+  g.lineTo(32, 49);
+  g.lineTo(22, 31);
+  g.lineTo(37, 31);
+  g.closePath();
+  g.fillStyle = '#111827';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = '#FFFFFF';
+  g.stroke();
+  g.restore();
+}
+
+const B = { card: 0.1, btn: 0.75, END: 6.7 };
+window.EVENTS = [{ name: 'pop', t: B.btn }];
+
+function draw(g, t) {
+  drawLightBg(g, true);
+  drawTopHud(g, 'SIMPAN BIAR NGGAK LUPA', false, 3, 4, t, B.END, '#0284C7');
+
+  const kc = outCubic(prog(t, B.card, B.card + 0.45));
+  g.save(); g.globalAlpha = kc;
+  g.fillStyle = '#14171A'; g.font = '900 60px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Sering Pusing Baca PDF Puluhan Halaman?', 76, 350, W - 180, 72);
+
+  roundRect(g, 76, 535, W - 184, 360, 24);
+  g.fillStyle = '#FFFFFF'; g.fill();
+  g.strokeStyle = '#14171A'; g.lineWidth = 3; g.stroke();
+
+  g.fillStyle = '#0284C7'; g.font = '900 32px "Segoe UI", system-ui, sans-serif';
+  g.fillText('📓 Google NotebookLM', 112, 604);
+  g.fillStyle = '#1E293B'; g.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  g.fillText('✅ Gratis di notebooklm.google.com', 112, 672);
+  g.fillText('✅ Hanya menjawab dari dokumen yang kamu upload', 112, 736);
+  g.fillText('✅ Cocok buat Juknis, SOP Kantor, & Modul Guru', 112, 800);
+  g.restore();
+
+  if (t >= B.btn) {
+    const kb = outBack(prog(t, B.btn, B.btn + 0.5));
+    const pulse = 1 + Math.sin(t * 5.0) * 0.028;
+    g.save();
+    g.globalAlpha = clamp(kb);
+    g.translate(76 + (W - 184)/2, 1065);
+    g.scale(pulse, pulse);
+    roundRect(g, -360, -82, 720, 164, 26);
+    g.fillStyle = '#0284C7'; g.fill();
+    g.fillStyle = '#FFFFFF'; g.font = '900 44px "Segoe UI", system-ui, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('📌 SAVE & SHARE KE TIM!', 0, 4);
+    g.restore();
+
+    g.fillStyle = '#374151'; g.font = '800 29px "Segoe UI", system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.fillText('Follow @elekngganteng buat tips AI praktis tiap hari', 76 + (W - 184)/2, 1220);
+    g.textAlign = 'left';
+  }
+
+  drawCaptionBar(g, 'Save biar nggak lupa namanya & bagikan ke grup guru atau teman kantor!', false, '#0284C7');
+}
+
+window.TOTAL = B.END;
+window.ready = Promise.resolve();
+window.renderAt = function(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  draw(ctx, clamp(t, 0, B.END));
+};
+if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+</script></body></html>

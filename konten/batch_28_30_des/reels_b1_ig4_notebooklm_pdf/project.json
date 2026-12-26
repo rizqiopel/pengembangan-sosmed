@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-problem.html",
+    "scenes/03-notebooklm-demo.html",
+    "scenes/04-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 7.12,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 16.3,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 28.26,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/thud.wav",
+      "start": 1.95,
+      "volume": 0.32
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 8.64,
+      "volume": 0.22
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 20.92,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 29.13,
+      "volume": 0.24
+    }
+  ]
+}

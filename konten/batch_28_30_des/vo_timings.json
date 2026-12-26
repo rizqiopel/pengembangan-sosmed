@@ -1,0 +1,70 @@
+{
+  "reels_b1_ig3_satu_tab_2027": {
+    "total": 34.81,
+    "vo_wav_dur": 34.81,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 7.75,
+        "scene_dur": 8.05,
+        "start": 0.0,
+        "text": "Stop! Masuk tahun dua ribu dua puluh tujuh nanti, jangan lagi bikin dua belas file rekap terpisah buat Januari sampai Desember."
+      },
+      {
+        "slug": "02-chaos",
+        "voice_dur": 7.01,
+        "scene_dur": 7.31,
+        "start": 8.05,
+        "text": "Kebiasaan ini bikin folder berantakan, dan giliran diminta laporan setahun penuh, kamu harus copy paste manual satu per satu."
+      },
+      {
+        "slug": "03-master-tab",
+        "voice_dur": 10.34,
+        "scene_dur": 10.64,
+        "start": 15.36,
+        "text": "Ubah polanya pakai satu file saja. Semua data sepanjang tahun masuk ke satu Tab Master, lalu buat satu Tab Ringkasan dengan pilihan bulan yang angkanya berubah otomatis pakai rumus dari Gemini."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 8.21,
+        "scene_dur": 8.81,
+        "start": 26.0,
+        "text": "Simpan video ini sebelum bikin file kerja tahun baru. Mau template dasarnya gratis? Follow dan komen MAU di bawah!"
+      }
+    ]
+  },
+  "reels_b1_ig4_notebooklm_pdf": {
+    "total": 35.08,
+    "vo_wav_dur": 35.08,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 6.94,
+        "scene_dur": 7.24,
+        "start": 0.0,
+        "text": "Stop! Jangan asal lempar file PDF penting kantor atau modul tebal ke AI chat biasa kalau nggak mau isinya ngarang."
+      },
+      {
+        "slug": "02-problem",
+        "voice_dur": 8.88,
+        "scene_dur": 9.18,
+        "start": 7.24,
+        "text": "AI chat umum kadang mencampur isi dokumenmu dengan tebakan dari internet. Ini bahaya banget kalau buat juknis, aturan kantor, atau materi ajar."
+      },
+      {
+        "slug": "03-notebooklm-demo",
+        "voice_dur": 11.66,
+        "scene_dur": 11.96,
+        "start": 16.42,
+        "text": "Solusinya, pakai NotebookLM gratis dari Google. Kamu tinggal upload PDF atau dokumenmu, tanya apa saja, dan setiap jawabannya punya nomor kutipan yang langsung menunjuk paragraf asli di file kamu."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 6.1,
+        "scene_dur": 6.7,
+        "start": 28.38,
+        "text": "Simpan video ini biar nggak lupa namanya, dan bagikan ke grup guru atau teman kantor yang sering pusing baca PDF tebal!"
+      }
+    ]
+  }
+}

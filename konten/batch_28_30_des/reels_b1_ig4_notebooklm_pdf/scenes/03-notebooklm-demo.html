@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>B1-IG4 NotebookLM Demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+const { ease, spring, prog, lerp, clamp } = await import('/__motlab/motion.js');
+const { camera } = await import('/__motlab/camera.js');
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
+const cv = document.querySelector('#c'), ctx = cv.getContext('2d');
+cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+
+const outCubic = ease.outCubic;
+const outBack = ease.outBack;
+const inOutCubic = ease.inOutCubic;
+
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function wrapLines(g, text, maxW) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (g.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(g, text, x, y, maxW, lineH, align = 'left') {
+  g.textAlign = align;
+  const lines = wrapLines(g, text, maxW);
+  lines.forEach((ln, i) => g.fillText(ln, x, y + i * lineH));
+  return lines.length * lineH;
+}
+
+function drawDarkBg(g, accentRgba) {
+  g.fillStyle = '#111318';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const rg = g.createRadialGradient(W * 0.5, 360, 40, W * 0.5, 360, 760);
+  rg.addColorStop(0, accentRgba);
+  rg.addColorStop(1, 'rgba(17,19,24,0)');
+  g.fillStyle = rg;
+  g.fillRect(-120, -120, W + 240, H + 240);
+}
+
+function drawLightBg(g, warm = false) {
+  g.fillStyle = warm ? '#F5F2EA' : '#F2F5F9';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  // Subtle warm top wash
+  const lg = g.createLinearGradient(0, 0, 0, 520);
+  lg.addColorStop(0, warm ? '#EDE8DA' : '#E6EEF8');
+  lg.addColorStop(1, warm ? 'rgba(245,242,234,0)' : 'rgba(242,245,249,0)');
+  g.fillStyle = lg;
+  g.fillRect(-120, -120, W + 240, 640);
+}
+
+function drawTopHud(g, tag, isDark, sceneIdx, sceneCount, t, total, accentHex) {
+  // Opaque top safe-zone backdrop so zoomed world layers tuck cleanly beneath the sticky HUD
+  g.fillStyle = isDark ? 'rgba(17,19,24,0.94)' : 'rgba(242,245,249,0.95)';
+  g.fillRect(0, 0, W, 246);
+
+  // Segmented progress bar in safe top area y=150
+  const barX = 76, barW = W - 152, gap = 10;
+  const segW = (barW - gap * (sceneCount - 1)) / sceneCount;
+  for (let i = 0; i < sceneCount; i++) {
+    const sx = barX + i * (segW + gap);
+    roundRect(g, sx, 148, segW, 8, 4);
+    g.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)';
+    g.fill();
+    let p = i < sceneIdx ? 1 : (i === sceneIdx ? clamp(t / total) : 0);
+    if (p > 0) {
+      roundRect(g, sx, 148, segW * p, 8, 4);
+      g.fillStyle = accentHex;
+      g.fill();
+    }
+  }
+
+  g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  const tw = g.measureText(tag).width;
+  roundRect(g, 76, 184, tw + 40, 48, 10);
+  g.fillStyle = isDark ? 'rgba(239,68,68,0.2)' : '#DCFCE7';
+  if (!isDark && accentHex === '#0284C7') g.fillStyle = '#E0F2FE';
+  if (!isDark && accentHex === '#D97706') g.fillStyle = '#FEF3C7';
+  g.fill();
+
+  g.fillStyle = isDark ? '#FCA5A5' : accentHex;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(tag, 96, 208);
+
+  g.textAlign = 'right';
+  g.fillStyle = isDark ? 'rgba(241,245,249,0.75)' : '#475569';
+  g.font = '700 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('@elekngganteng', W - 76, 208);
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+}
+
+function drawCaptionBar(g, text, isDark, accentHex) {
+  // Left-aligned safe zone y=1485..1595, width=820 so right-side Reels icons never collide
+  const bx = 76, by = 1475, bw = 825, bh = 122;
+  roundRect(g, bx, by, bw, bh, 20);
+  g.fillStyle = isDark ? 'rgba(15,23,42,0.92)' : '#14171A';
+  g.fill();
+  g.strokeStyle = accentHex;
+  g.lineWidth = 3;
+  g.stroke();
+
+  g.fillStyle = '#F8FAFC';
+  g.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, text, bx + 26, by + 48, bw - 52, 37, 'left');
+}
+
+function drawCursor(g, x, y, clickK = 0) {
+  g.save();
+  g.translate(x, y);
+  if (clickK > 0 && clickK < 1) {
+    const r = lerp(12, 58, outCubic(clickK));
+    g.beginPath();
+    g.arc(4, 4, r, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(16, 185, 129, ${1 - clickK})`;
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  const sc = clickK > 0 && clickK < 0.35 ? 0.86 : 1.0;
+  g.scale(sc, sc);
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(0, 46);
+  g.lineTo(13, 35);
+  g.lineTo(23, 54);
+  g.lineTo(32, 49);
+  g.lineTo(22, 31);
+  g.lineTo(37, 31);
+  g.closePath();
+  g.fillStyle = '#111827';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = '#FFFFFF';
+  g.stroke();
+  g.restore();
+}
+
+const B = { ui: 0.15, move: 3.1, click: 4.5, END: 11.96 };
+window.EVENTS = [{ name: 'pop', t: B.click }];
+
+const cam = camera({
+  width: W, height: H,
+  keys: [
+    [0, { x: W/2, y: H/2, zoom: 1.0 }],
+    [2.9, { x: W/2, y: H/2, zoom: 1.0 }],
+    [4.4, { x: 490, y: 950, zoom: 1.10 }, 'inOutCubic'],
+    [7.8, { x: 490, y: 950, zoom: 1.10 }],
+    [9.2, { x: W/2, y: H/2, zoom: 1.0 }, 'inOutCubic']
+  ]
+});
+
+function draw(g, t) {
+  cam.apply(g, t, { scale: SCALE });
+  drawLightBg(g, false);
+
+  g.save();
+  g.globalAlpha = clamp(1 - (cam.at(t).zoom - 1) / 0.06);
+  g.fillStyle = '#0F172A'; g.font = '900 52px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Pakai Google NotebookLM (100% Gratis & Akurat!)', 76, 305, W - 170, 63);
+  g.restore();
+
+  // Clean NotebookLM App Window
+  const wy = 435, ww = W - 172, wh = 925;
+  roundRect(g, 76, wy, ww, wh, 24);
+  g.fillStyle = '#FFFFFF'; g.fill();
+  g.strokeStyle = '#CBD5E1'; g.lineWidth = 3; g.stroke();
+
+  // App Header
+  roundRect(g, 76, wy, ww, 66, 24);
+  g.fillStyle = '#0284C7'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '800 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('📓  NotebookLM • notebooklm.google.com', 108, wy + 42);
+
+  // Checked Sources Strip
+  roundRect(g, 104, wy + 88, ww - 56, 86, 14);
+  g.fillStyle = '#F1F5F9'; g.fill();
+  g.fillStyle = '#334155'; g.font = '800 20px "Segoe UI", system-ui, sans-serif';
+  g.fillText('SUMBER AKTIF (Hanya jawab dari file ini):', 124, wy + 120);
+  g.fillStyle = '#0369A1'; g.font = '700 21px Consolas, monospace';
+  g.fillText('☑️ Juknis_2027.pdf (84 hal)   ☑️ Modul_Bab2.pdf', 124, wy + 154);
+
+  // AI Answer Card with Citation Badge [1]
+  const clicked = t >= B.click;
+  roundRect(g, 104, wy + 194, ww - 56, 290, 18);
+  g.fillStyle = '#F8FAFC'; g.fill();
+  g.strokeStyle = '#CBD5E1'; g.lineWidth = 2; g.stroke();
+
+  g.fillStyle = '#0F172A'; g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  g.fillText('Jawaban NotebookLM:', 130, wy + 238);
+  g.fillStyle = '#1E293B'; g.font = '600 25px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Batas pengumpulan laporan ditetapkan tanggal 10 setiap bulan dan wajib melampirkan rekap digital terverifikasi.', 130, wy + 282, ww - 110, 37);
+
+  // Clickable Citation Chip [1 • Hal. 14] — measured dynamically
+  const chipLabel = '🔗 [1] Kutipan Hal. 14';
+  g.font = '900 23px "Segoe UI", system-ui, sans-serif';
+  const chipW = Math.ceil(g.measureText(chipLabel).width) + 46;
+  roundRect(g, 130, wy + 402, chipW, 54, 27);
+  g.fillStyle = clicked ? '#0284C7' : '#E0F2FE'; g.fill();
+  g.strokeStyle = '#0284C7'; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = clicked ? '#FFFFFF' : '#0369A1';
+  g.fillText(chipLabel, 153, wy + 437);
+
+  // PDF Original Paragraph Drawer popping open when [1] is clicked!
+  if (clicked) {
+    const kd = outBack(prog(t, B.click, B.click + 0.45));
+    g.save(); g.globalAlpha = clamp(kd);
+    const dy = wy + 510 + (1 - kd) * 35;
+    roundRect(g, 104, dy, ww - 56, 380, 18);
+    g.fillStyle = '#FFFBEB'; g.fill();
+    g.strokeStyle = '#F59E0B'; g.lineWidth = 3; g.stroke();
+
+    g.fillStyle = '#92400E'; g.font = '900 22px "Segoe UI", system-ui, sans-serif';
+    g.fillText('📄 BUKTI PARAGRAF ASLI • Juknis_2027.pdf (Halaman 14, Pasal 3):', 130, dy + 46);
+
+    // Yellow marker highlight behind exact quote
+    roundRect(g, 126, dy + 72, ww - 104, 155, 12);
+    g.fillStyle = '#FEF08A'; g.fill();
+    g.fillStyle = '#111827'; g.font = '700 25px Georgia, serif';
+    drawWrapped(g, '"Pasal 3 Ayat (2): Setiap unit kerja wajib menyerahkan laporan paling lambat tanggal 10 setiap bulan disertai lampiran rekap digital..."', 144, dy + 114, ww - 140, 37);
+
+    roundRect(g, 126, dy + 252, ww - 104, 96, 14);
+    g.fillStyle = '#DCFCE7'; g.fill();
+    g.fillStyle = '#065F46'; g.font = '800 25px "Segoe UI", system-ui, sans-serif';
+    g.fillText('✅ 100% Sesuai Dokumen Asli • Bebas Ngarang!', 150, dy + 310);
+    g.restore();
+  } else {
+    g.fillStyle = '#64748B'; g.font = '700 24px "Segoe UI", system-ui, sans-serif';
+    g.fillText('👆 Klik nomor kutipan untuk cek halaman asli di PDF kamu!', 120, wy + 560);
+  }
+
+  // Animated Cursor clicking [1] Kutipan Hal. 14
+  if (t >= B.move && t <= B.click + 1.4) {
+    const mk = inOutCubic(prog(t, B.move, B.click - 0.08));
+    const cx = lerp(760, 260, mk);
+    const cy = lerp(1080, wy + 432, mk);
+    const ck = prog(t, B.click, B.click + 0.5);
+    drawCursor(g, cx, cy, ck);
+  }
+
+  g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  drawTopHud(g, 'SOLUSI GRATIS GOOGLE', false, 2, 4, t, B.END, '#0284C7');
+  drawCaptionBar(g, 'Upload PDF ke NotebookLM: setiap jawaban punya nomor kutipan langsung ke paragraf asli!', false, '#0284C7');
+}
+
+window.TOTAL = B.END;
+window.ready = Promise.resolve();
+window.renderAt = function(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  draw(ctx, clamp(t, 0, B.END));
+};
+if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+</script></body></html>

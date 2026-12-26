@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>B1-IG3 Hook</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+const { ease, spring, prog, lerp, clamp } = await import('/__motlab/motion.js');
+const { camera } = await import('/__motlab/camera.js');
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
+const cv = document.querySelector('#c'), ctx = cv.getContext('2d');
+cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+
+const outCubic = ease.outCubic;
+const outBack = ease.outBack;
+const inOutCubic = ease.inOutCubic;
+
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function wrapLines(g, text, maxW) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (g.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(g, text, x, y, maxW, lineH, align = 'left') {
+  g.textAlign = align;
+  const lines = wrapLines(g, text, maxW);
+  lines.forEach((ln, i) => g.fillText(ln, x, y + i * lineH));
+  return lines.length * lineH;
+}
+
+function drawDarkBg(g, accentRgba) {
+  g.fillStyle = '#111318';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const rg = g.createRadialGradient(W * 0.5, 360, 40, W * 0.5, 360, 760);
+  rg.addColorStop(0, accentRgba);
+  rg.addColorStop(1, 'rgba(17,19,24,0)');
+  g.fillStyle = rg;
+  g.fillRect(-120, -120, W + 240, H + 240);
+}
+
+function drawLightBg(g, warm = false) {
+  g.fillStyle = warm ? '#F5F2EA' : '#F2F5F9';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  // Subtle warm top wash
+  const lg = g.createLinearGradient(0, 0, 0, 520);
+  lg.addColorStop(0, warm ? '#EDE8DA' : '#E6EEF8');
+  lg.addColorStop(1, warm ? 'rgba(245,242,234,0)' : 'rgba(242,245,249,0)');
+  g.fillStyle = lg;
+  g.fillRect(-120, -120, W + 240, 640);
+}
+
+function drawTopHud(g, tag, isDark, sceneIdx, sceneCount, t, total, accentHex) {
+  // Opaque top safe-zone backdrop so zoomed world layers tuck cleanly beneath the sticky HUD
+  g.fillStyle = isDark ? 'rgba(17,19,24,0.94)' : 'rgba(242,245,249,0.95)';
+  g.fillRect(0, 0, W, 246);
+
+  // Segmented progress bar in safe top area y=150
+  const barX = 76, barW = W - 152, gap = 10;
+  const segW = (barW - gap * (sceneCount - 1)) / sceneCount;
+  for (let i = 0; i < sceneCount; i++) {
+    const sx = barX + i * (segW + gap);
+    roundRect(g, sx, 148, segW, 8, 4);
+    g.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)';
+    g.fill();
+    let p = i < sceneIdx ? 1 : (i === sceneIdx ? clamp(t / total) : 0);
+    if (p > 0) {
+      roundRect(g, sx, 148, segW * p, 8, 4);
+      g.fillStyle = accentHex;
+      g.fill();
+    }
+  }
+
+  g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  const tw = g.measureText(tag).width;
+  roundRect(g, 76, 184, tw + 40, 48, 10);
+  g.fillStyle = isDark ? 'rgba(239,68,68,0.2)' : '#DCFCE7';
+  if (!isDark && accentHex === '#0284C7') g.fillStyle = '#E0F2FE';
+  if (!isDark && accentHex === '#D97706') g.fillStyle = '#FEF3C7';
+  g.fill();
+
+  g.fillStyle = isDark ? '#FCA5A5' : accentHex;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(tag, 96, 208);
+
+  g.textAlign = 'right';
+  g.fillStyle = isDark ? 'rgba(241,245,249,0.75)' : '#475569';
+  g.font = '700 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('@elekngganteng', W - 76, 208);
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+}
+
+function drawCaptionBar(g, text, isDark, accentHex) {
+  // Left-aligned safe zone y=1485..1595, width=820 so right-side Reels icons never collide
+  const bx = 76, by = 1475, bw = 825, bh = 122;
+  roundRect(g, bx, by, bw, bh, 20);
+  g.fillStyle = isDark ? 'rgba(15,23,42,0.92)' : '#14171A';
+  g.fill();
+  g.strokeStyle = accentHex;
+  g.lineWidth = 3;
+  g.stroke();
+
+  g.fillStyle = '#F8FAFC';
+  g.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, text, bx + 26, by + 48, bw - 52, 37, 'left');
+}
+
+function drawCursor(g, x, y, clickK = 0) {
+  g.save();
+  g.translate(x, y);
+  if (clickK > 0 && clickK < 1) {
+    const r = lerp(12, 58, outCubic(clickK));
+    g.beginPath();
+    g.arc(4, 4, r, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(16, 185, 129, ${1 - clickK})`;
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  const sc = clickK > 0 && clickK < 0.35 ? 0.86 : 1.0;
+  g.scale(sc, sc);
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(0, 46);
+  g.lineTo(13, 35);
+  g.lineTo(23, 54);
+  g.lineTo(32, 49);
+  g.lineTo(22, 31);
+  g.lineTo(37, 31);
+  g.closePath();
+  g.fillStyle = '#111827';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = '#FFFFFF';
+  g.stroke();
+  g.restore();
+}
+
+const B = { tiles: 0.25, stamp: 2.3, END: 8.05 };
+window.EVENTS = [{ name: 'thud', t: B.stamp }];
+const cam = camera({
+  width: W, height: H,
+  keys: [[0, { x: W/2, y: H/2, zoom: 1.03 }], [B.stamp, { x: W/2, y: H/2, zoom: 1.06 }]],
+  shake: [{ from: B.stamp, to: B.stamp + 0.45, amount: 18, turn: 0.8, speed: 16 }]
+});
+const sp = spring({ stiffness: 220, damping: 14 });
+
+function draw(g, t) {
+  cam.apply(g, t, { scale: SCALE });
+  drawDarkBg(g, 'rgba(239,68,68,0.22)');
+
+  // STOP Stamp Headline
+  const kh = outCubic(prog(t, 0, 0.4));
+  g.save(); g.globalAlpha = kh;
+  roundRect(g, 76, 270, 210, 84, 14);
+  g.fillStyle = '#DC2626'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '900 54px "Segoe UI", system-ui, sans-serif';
+  g.fillText('STOP!', 102, 331);
+
+  g.fillStyle = '#F8FAFC'; g.font = '900 56px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Jangan Bikin 12 File Rekap Terpisah di 2027!', 76, 424, W - 160, 68);
+  g.restore();
+
+  // 3x4 Grid of 12 Monthly .xlsx Files
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  months.forEach((m, i) => {
+    const delay = B.tiles + i * 0.09;
+    const k = clamp(sp(Math.max(0, t - delay)));
+    if (k <= 0.01) return;
+    const col = i % 3, row = Math.floor(i / 3);
+    const cw = 286, ch = 152, gx = 76 + col * 308, gy = 615 + row * 176;
+    g.save();
+    g.translate(gx + cw/2, gy + ch/2);
+    g.scale(k, k);
+    roundRect(g, -cw/2, -ch/2, cw, ch, 18);
+    g.fillStyle = '#1E2430'; g.fill();
+    g.strokeStyle = '#334155'; g.lineWidth = 2.5; g.stroke();
+
+    roundRect(g, -cw/2 + 18, -ch/2 + 20, 56, 42, 8);
+    g.fillStyle = '#166534'; g.fill();
+    g.fillStyle = '#86EFAC'; g.font = '900 20px Consolas, monospace';
+    g.fillText('XLS', -cw/2 + 27, -ch/2 + 48);
+
+    g.fillStyle = '#F1F5F9'; g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+    g.fillText(`Rekap_${m}27`, -cw/2 + 18, -ch/2 + 102);
+    g.fillStyle = '#94A3B8'; g.font = '600 19px Consolas, monospace';
+    g.fillText('.xlsx', -cw/2 + 18, -ch/2 + 130);
+    g.restore();
+  });
+
+  // Giant Red X Warning Stamp slamming on top
+  if (t >= B.stamp) {
+    const ks = outBack(prog(t, B.stamp, B.stamp + 0.35));
+    g.save();
+    g.translate(W/2 - 10, 965);
+    g.rotate(-0.11);
+    g.scale(lerp(1.6, 1.0, clamp(ks)), lerp(1.6, 1.0, clamp(ks)));
+    g.globalAlpha = clamp(prog(t, B.stamp, B.stamp + 0.15));
+    roundRect(g, -410, -78, 820, 156, 22);
+    g.fillStyle = 'rgba(185, 28, 28, 0.95)'; g.fill();
+    g.strokeStyle = '#FCA5A5'; g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#FFFFFF'; g.font = '900 46px "Segoe UI", system-ui, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('✕  POLA LAMA BIKIN LEMBUR!', 0, 4);
+    g.restore();
+  }
+
+  g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  drawTopHud(g, 'PERINGATAN KERJA 2027', true, 0, 4, t, B.END, '#EF4444');
+  drawCaptionBar(g, 'Stop! Masuk 2027 nanti, jangan lagi bikin 12 file rekap terpisah tiap bulan.', true, '#EF4444');
+}
+
+window.TOTAL = B.END;
+window.ready = Promise.resolve();
+window.renderAt = function(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  draw(ctx, clamp(t, 0, B.END));
+};
+if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+</script></body></html>
