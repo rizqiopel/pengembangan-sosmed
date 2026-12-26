@@ -107,9 +107,12 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
 - **11/15 konten Minggu 1 sukses tayang (0 error)**, 4 sisa masih `pending` (`T6` Min 27 Des 19:00; `L3`, `T7`, `IG5` Sen 28 Des — dengan rencana geser `L3` ke Sel 29 Des 08:00 WIB agar tidak tabrakan hari dengan LinkedIn MADRA EP 07).
 - **Sinyal Pemenang Threads:** `T3` (*"Unpopular opinion: maksimalkan dulu Google Sheets + Apps Script sebelum beli software mahal"*, Kam 24 Des) meledak ke **`3.073 views`** (dari baseline 70–188/hari) dan memicu **12 komentar diskusi organik** (terbagi antara pengguna yang baru sebatas rumus Excel/Sheets vs power-user GForm+Sheets+Apps Script+AI). `T2` (rumus prompt) meraih `439 views`, `T4` (data aman) `324 views`.
 - **Sinyal Pemenang Instagram:** Format **Reels** jauh mengungguli Carousel pada ukuran akun saat ini (46 followers): `IG4` (*Reels 3 Data Jangan Masuk AI* — hook *"Stop!"*) menembus **`106 reach`** (rekor tertinggi 30 hari) dan `IG2` (*Reels Rumus Prompt P-T-F*) meraih **`37 reach`**, sedangkan Carousel `IG1` & `IG3` masih di `9 reach`.
-- **Status Batch Berikutnya (Batch 28–30 Des 2026):**
-  - **LinkedIn & Threads 100% Terjadwal (`pending`):** `L3` LinkedIn sudah digeser ke Selasa, 29 Des `08:00 WIB`, dan 6 post Threads baru (`B1-T1` s.d. `B1-T6`) sudah masuk antrean Repliz.
-  - **Instagram (4 konten visual tersisa):** Draf naskah `B1-IG1` (Single Card), `B1-IG2` (Carousel), `B1-IG3` & `B1-IG4` (Reels) di `draf_konten_batch_28_30_des.md` sedang dalam tahap diskusi konsep visual anti-monoton sebelum dirender.
+- **Status Batch Berikutnya (Batch 28–30 Des 2026 — 19 dari 21 Slot Terjadwal):**
+  - **LinkedIn (3/3 terjadwal):** MADRA EP 07 (Sen 09:00), `L3` Sheets+Apps Script (Sel 29 Des 08:00), MADRA EP 08 (Rab 09:00).
+  - **Threads (9/9 terjadwal):** MADRA + `T7` + `B1-T1`..`B1-T6` semuanya `pending` di Repliz.
+  - **Instagram (7/9 terjadwal, sisa 2 Reels menunggu Export):**
+    - `B1-IG1` Single Card (*Poster Cheat-Sheet Excel vs Sheets+AI*, Sel 29 Des `08:00 WIB`) & `B1-IG2` Carousel 6-Slide (*UI Mockup Apps Script Pertama*, Sel 29 Des `13:30 WIB`) sudah di-push ke GitHub & terjadwal (`pending`) di Repliz.
+    - 2 proyek Motlab Reels Opsi A (`reels_b1_ig3_satu_tab_2027` & `reels_b1_ig4_notebooklm_pdf`) beserta VO & SFX sudah selesai dibangun dan siap direview/Export di Motlab Viewer, lalu dijadwalkan via `konten/batch_28_30_des/schedule_reels.ps1 -Execute`.
 
 ---
 
