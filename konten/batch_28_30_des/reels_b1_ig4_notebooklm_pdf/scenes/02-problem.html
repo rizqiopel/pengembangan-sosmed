@@ -4,9 +4,13 @@
   html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
   canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
 </style></head><body><canvas id="c"></canvas>
+<script>
+window._motlabReadyResolve = null;
+window.ready = new Promise(r => { window._motlabReadyResolve = r; });
+</script>
 <script type="module">
-const { ease, spring, prog, lerp, clamp } = await import('/__motlab/motion.js');
-const { camera } = await import('/__motlab/camera.js');
+import { ease, spring, prog, lerp, clamp } from '/__motlab/motion.js';
+import { camera } from '/__motlab/camera.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
@@ -223,11 +227,13 @@ function draw(g, t) {
 }
 
 window.TOTAL = B.END;
-window.ready = Promise.resolve();
 window.renderAt = function(t) {
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.clearRect(0, 0, W, H);
   draw(ctx, clamp(t, 0, B.END));
 };
 if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+document.fonts.ready.catch(() => {}).then(() => {
+  if (window._motlabReadyResolve) window._motlabReadyResolve(true);
+});
 </script></body></html>
