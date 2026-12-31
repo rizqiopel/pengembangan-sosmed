@@ -20,8 +20,10 @@ File ini adalah pegangan konteks cepat agar agen baru yang masuk ke workspace in
 | `rencana_pengembangan_sosmed.md` | Strategi utama, **SOP Wajib Riset & Evaluasi Pra-Batch**, ritme harian 3-3-1, siklus Batch 3-Hari + Minggu kosong, & KPI. |
 | `konten/evaluasi_repliz.ps1` | Skrip diagnostik read-only untuk menarik statistik akun IG/Threads, komentar masuk, dan peta jadwal 7 hari ke depan dari Repliz API sebelum menyusun draf baru. |
 | `draf_konten_minggu_1.md` | Arsip kalender & naskah Minggu 1 (22–28 Des 2026 — 15 konten terjadwal). |
-| `draf_konten_batch_28_30_des.md` | Laporan evaluasi Minggu 1 + draf 10 konten pelengkap **Batch 3-Hari (Sen 28 – Rab 30 Des 2026)**. |
+| `draf_konten_batch_28_30_des.md` | Laporan evaluasi Minggu 1 + arsip draf **Batch A (Sen 28 – Rab 30 Des 2026)** — 21/21 slot selesai tayang. |
+| `draf_konten_batch_31_des_2_jan.md` | Laporan evaluasi Batch A (31 Des 2026) + draf 17 konten baru **Batch B (Kam 31 Des 2026 – Sab 2 Jan 2027)** *(menunggu persetujuan user sebelum penjadwalan/render)*. |
 | `konten/minggu_1/` | Aset visual Carousel PNG, proyek Reels motlab + VO, PDF/banner lead magnet *Paket Gratis 10 Prompt + Sheets*, & skrip penjadwalan Repliz. |
+| `konten/lead_magnet_rekap_2027/` | Paket lead magnet siap pakai **Sistem Rekap 2027** (`Sistem_Rekap_2027.xlsx`, `Sistem_Rekap_2027_AppsScript.gs`, dan `Paket_Gratis_Sistem_Rekap_2027_dan_10_Prompt_AI.pdf`) — *status lokal: belum di-commit*. |
 | `pabrik_cuan_dari_konten_creator_senja.md` | Referensi e-book 1: sistem 7 Stasiun, rumus 4:1 (bantu vs jual), struktur Hook–Isi–Ajakan, alur komen `"MAU"` → DM → checkout. |
 | `peta_niche_cuan_creator_senja.md` | Referensi e-book 2: Skor Niche 25, 15 niche faceless, rumus sub-niche, tangga cuan, dan zona merah. |
 | `.env` | Kredensial Repliz Public API (`REPLIZ_ACCESS_KEY`, `REPLIZ_SECRET_KEY`). **Rahasia — sudah masuk `.gitignore`.** |
@@ -81,10 +83,12 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
 |---|---|---|---|
 | **Facebook** | GenZed.id | `News & media website` | `6a3e4cc3e707fd7483aebca8` |
 | **Instagram** | GenZed.id | `@genzed.id` | `6a3e4b60e707fd7483aeadaa` |
+| **Instagram** | Koro Kids | `@korokids.id` | `6b30a56acb2cc1a650a5007e` |
+| **Facebook** | Clipper Rp | `Business` | `6b30ac14cb2cc1a650a53966` |
 
 ---
 
-## 5. Strategi & Status Saat Ini (Diperbarui 26 Des 2026)
+## 5. Strategi & Status Saat Ini (Diperbarui 31 Des 2026)
 
 ### A. Ritme Baru & Siklus Perencanaan 3-Hari (Dikunci 26 Des 2026)
 - **Kuota Tayang Harian (Senin – Sabtu, SUDAH TERMASUK MADRA):**
@@ -103,18 +107,16 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
   - **Batch B (Kamis – Jumat – Sabtu):** disusun setelah evaluasi tengah pekan hari Rabu.
   - *(Catatan Kalender MADRA: MADRA Season 01 terjadwal tiap 2 hari sekali — 28 Des, 30 Des, 1 Jan, 3 Jan, 5 Jan, hingga EP 12 Finale pada 7 Jan 2027 pukul `09:00–10:00 WIB`).*
 
-### B. Temuan Evaluasi Minggu 1 (Data Live Repliz 22–26 Des 2026)
-- **11/15 konten Minggu 1 sukses tayang (0 error)**, 4 sisa masih `pending` (`T6` Min 27 Des 19:00; `L3`, `T7`, `IG5` Sen 28 Des — dengan rencana geser `L3` ke Sel 29 Des 08:00 WIB agar tidak tabrakan hari dengan LinkedIn MADRA EP 07).
-- **Sinyal Pemenang Threads:** `T3` (*"Unpopular opinion: maksimalkan dulu Google Sheets + Apps Script sebelum beli software mahal"*, Kam 24 Des) meledak ke **`3.073 views`** (dari baseline 70–188/hari) dan memicu **12 komentar diskusi organik** (terbagi antara pengguna yang baru sebatas rumus Excel/Sheets vs power-user GForm+Sheets+Apps Script+AI). `T2` (rumus prompt) meraih `439 views`, `T4` (data aman) `324 views`.
-- **Sinyal Pemenang Instagram:** Format **Reels** jauh mengungguli Carousel pada ukuran akun saat ini (46 followers): `IG4` (*Reels 3 Data Jangan Masuk AI* — hook *"Stop!"*) menembus **`106 reach`** (rekor tertinggi 30 hari) dan `IG2` (*Reels Rumus Prompt P-T-F*) meraih **`37 reach`**, sedangkan Carousel `IG1` & `IG3` masih di `9 reach`.
-- **Status Batch Aktif (Batch 28–30 Des 2026 — 100% Terjadwal: 21 dari 21 Slot `pending` di Repliz):**
-  - **LinkedIn (3/3 terjadwal):** MADRA EP 07 (Sen 28 Des `09:00`), `L3` Sheets+Apps Script (Sel 29 Des `08:00`), MADRA EP 08 (Rab 30 Des `09:00`).
-  - **Threads (9/9 terjadwal):** MADRA (Sen & Rab `09:00`) + `T7` (Sen `12:00`) + `B1-T1` s.d. `B1-T6` semuanya `pending` di Repliz.
-  - **Instagram (9/9 terjadwal):**
-    - MADRA Video & Album (Sen 28 Des & Rab 30 Des `09:00` & `10:00`) + `IG5` Reels Paket Gratis (Sen 28 Des `19:00`).
-    - `B1-IG1` Single Card (*Poster Cheat-Sheet Excel vs Sheets+AI*, Sel 29 Des `08:00 WIB`) & `B1-IG2` Carousel 6-Slide (*UI Mockup Apps Script Pertama*, Sel 29 Des `13:30 WIB`).
-    - `B1-IG3` Reels 1080p (*Stop Bikin 12 File Rekap Terpisah di 2027 — Pola 1 Tab Master*, Sel 29 Des `19:00 WIB`) & `B1-IG4` Reels 1080p (*NotebookLM Bedah PDF Tebal Anti-Ngawur*, Rab 30 Des `19:00 WIB`) — diekspor 1080p via Motlab, di-host di GitHub Raw, dan sudah terjadwal `pending` di Repliz.
-  - **Checkpoint Berikutnya:** Rabu, 30 Des 2026 sore/malam — jalankan `konten/evaluasi_repliz.ps1` (SOP Pra-Batch) untuk mengevaluasi sinyal Senin–Rabu sebelum menyusun **Batch B (Kamis 31 Des 2026 – Sabtu 2 Jan 2027)**.
+### B. Temuan Evaluasi Live Repliz (Diperbarui 31 Des 2026)
+- **Batch A (Sen 28 – Rab 30 Des 2026): 100% Selesai Tayang (`21/21` slot `success`, `0` gagal).** Antrean non-MADRA saat ini kosong (`0` pending); yang tersisa pada 3 akun fokus hanya jadwal **MADRA Season 01** (16 slot: EP 09 Jum 1 Jan, EP 10 Min 3 Jan, EP 11 Sel 5 Jan, EP 12 Finale Kam 7 Jan pukul `09:00–10:00 WIB`).
+- **Lonjakan Performa Instagram (`@elekngganteng`):** Followers `48` *(+2)* | 30d Reach **`945`** *(naik >4,5× dari `208`)* | Views **`1.533`** *(dari `545`)* | Likes `26` | Saves **`13`** *(naik dari `3`)* | Shares `2` | LinkTaps `0`.
+  - **Rekor Baru:** Selasa, 29 Des menembus **`623 reach`** (`B1-IG1` Single Card, `B1-IG2` Carousel, `B1-IG3` Reels *1 Tab Master 2027*), disusul Rabu, 30 Des **`123 reach`** (`B1-IG4` Reels *NotebookLM* + MADRA EP 08). Senin, 28 Des hanya `11 reach` (`IG5` promosi langsung).
+  - **Konversi Lead Pertama IG:** `@ojek_payuung` berkomentar **`"mau"`** pada `B1-IG3` (29 Des) — masih berstatus `pending`, perlu dibalas & dikirim tautan paket `Sistem_Rekap_2027`.
+- **Performa Threads (`@elekngganteng`):** Followers `27` *(+1)* | 30d Views `6.593` | Likes `73` *(+9)* | Replies `49` | Reposts `5`. Batch A stabil di `386` (Sen), `220` (Sel), `155` (Rab) views — masih di bawah puncak `T3` (24 Des, `3.073 views`). Komentar organik baru (`@heyqiilah` soal *alur kerja*, `@otomasi.ai.id` soal *jembatan AI → tabel*) masih `pending` dan sudah dijadikan bahan utama Batch B.
+- **Aset Lead Magnet Baru (Lokal, Belum Di-commit):** Folder `konten/lead_magnet_rekap_2027/` berisi `Sistem_Rekap_2027.xlsx`, `Sistem_Rekap_2027_AppsScript.gs` (auto-timestamp + menu custom `⚡ Rekap 2027` + 1-klik ekspor PDF ke Drive), dan `Paket_Gratis_Sistem_Rekap_2027_dan_10_Prompt_AI.pdf`.
+- **Status Batch Aktif (Batch B: Kam 31 Des 2026 – Sab 2 Jan 2027):**
+  - Draf lengkap **17 konten baru** (**8 Threads** + **7 Instagram** [2 Single Card, 2 Carousel, 3 Reels] + **2 LinkedIn**) sudah disusun di `draf_konten_batch_31_des_2_jan.md` *(dengan penyesuaian jam siang untuk hari Kamis 31 Des)* dan **menunggu persetujuan user** sebelum dijadwalkan ke Repliz / dirender aset visual & Reels-nya.
+  - **Checkpoint Berikutnya:** Minggu, 3 Jan 2027 — jalankan `konten/evaluasi_repliz.ps1` (SOP Pra-Batch) untuk mengevaluasi Batch B dan menyusun Batch A pekan pertama kerja 2027 (Senin 4 – Rabu 6 Jan 2027).
 
 ---
 
