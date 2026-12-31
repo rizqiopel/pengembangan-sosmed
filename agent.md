@@ -114,15 +114,14 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
   - **Konversi Lead Pertama IG:** `@ojek_payuung` berkomentar **`"mau"`** pada `B1-IG3` (29 Des) — masih berstatus `pending`, perlu dibalas & dikirim tautan paket `Sistem_Rekap_2027`.
 - **Performa Threads (`@elekngganteng`):** Followers `27` *(+1)* | 30d Views `6.593` | Likes `73` *(+9)* | Replies `49` | Reposts `5`. Batch A stabil di `386` (Sen), `220` (Sel), `155` (Rab) views — masih di bawah puncak `T3` (24 Des, `3.073 views`). Komentar organik baru (`@heyqiilah` soal *alur kerja*, `@otomasi.ai.id` soal *jembatan AI → tabel*) masih `pending` dan sudah dijadikan bahan utama Batch B.
 - **Aset Lead Magnet Baru (Lokal, Sengaja Belum Di-commit):** Folder `konten/lead_magnet_rekap_2027/` berisi `Sistem_Rekap_2027.xlsx`, `Sistem_Rekap_2027_AppsScript.gs` (auto-timestamp + menu custom `⚡ Rekap 2027` + 1-klik ekspor PDF ke Drive), dan `Paket_Gratis_Sistem_Rekap_2027_dan_10_Prompt_AI.pdf` — *halaman Lynk.id masih disusun user, sehingga folder lokal tidak di-push ke repo publik*.
-- **Status Batch Aktif (Batch B: Kam 31 Des 2026 – Sab 2 Jan 2027 — `14/17` Terjadwal di Repliz + `3` Reels Siap Export di Motlab Viewer):**
+- **Status Batch Aktif (Batch B: Kam 31 Des 2026 – Sab 2 Jan 2027 — 100% Terjadwal: `17/17` konten baru + `4` MADRA EP 09 = `21/21` slot `pending` di Repliz):**
   - **Threads (8/8 terjadwal `pending`):** `B2-T1` s.d. `B2-T8` (Kam `12:00/16:00/20:00`, Jum `13:00/20:00`, Sab `08:00/13:00/20:00 WIB`).
   - **LinkedIn (2/2 terjadwal `pending`):** `B2-L1` (Kam `12:00 WIB`) & `B2-L2` (Sab `08:00 WIB`).
   - **Instagram Feed Statis (4/4 terjadwal `pending`, 14 PNG di GitHub Raw):** `B2-IG1` Single Card (Kam `13:30`), `B2-IG2` Carousel 6-Slide (Kam `16:30`), `B2-IG5` Single Card (Sab `08:00`), `B2-IG6` Carousel 6-Slide (Sab `13:30`).
-  - **Instagram Reels (3/3 selesai dibangun di Motlab Viewer, menunggu user Export `1080p`):**
-    - `B2-IG3` (`reels_b2_ig3_rekap_2027` — 44,65 dtk, Kam 31 Des `19:30 WIB`)
-    - `B2-IG4` (`reels_b2_ig4_ai_ke_tabel` — 35,57 dtk, Jum 1 Jan `19:00 WIB`)
-    - `B2-IG7` (`reels_b2_ig7_siap_senin_15m` — 40,91 dtk, Sab 2 Jan `19:00 WIB`)
-    - Setelah user menekan Export 1080p di Motlab Viewer, push file `out/*.mp4` lalu jalankan `python .\konten\batch_31_des_2_jan\schedule_reels.py --execute`.
+  - **Instagram Reels (3/3 diekspor `1080p` via Motlab, di-host di GitHub Raw, dan terjadwal `pending` di Repliz):**
+    - `B2-IG3` (`reels_b2_ig3_rekap_2027-1080p.mp4` — 44,67 dtk, 5,56 MB, Kam 31 Des `19:30 WIB`)
+    - `B2-IG4` (`reels_b2_ig4_ai_ke_tabel-1080p.mp4` — 35,57 dtk, 4,50 MB, Jum 1 Jan `19:00 WIB`)
+    - `B2-IG7` (`reels_b2_ig7_siap_senin_15m-1080p.mp4` — 40,93 dtk, 4,23 MB, Sab 2 Jan `19:00 WIB`)
   - **Komentar `@ojek_payuung` (`"mau"` di IG):** sengaja belum dibalas karena halaman Lynk.id masih disusun user.
   - **Checkpoint Berikutnya:** Minggu, 3 Jan 2027 — jalankan `konten/evaluasi_repliz.ps1` (SOP Pra-Batch) untuk mengevaluasi Batch B dan menyusun Batch A pekan pertama kerja 2027 (Senin 4 – Rabu 6 Jan 2027).
 
