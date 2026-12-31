@@ -123,7 +123,7 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
     - `B2-IG3` (`reels_b2_ig3_rekap_2027-1080p.mp4` — 44,67 dtk, 5,56 MB, Kam 31 Des `19:30 WIB` — **`success`**)
     - `B2-IG4` (`reels_b2_ig4_ai_ke_tabel-1080p.mp4` — 35,57 dtk, 4,50 MB, Jum 1 Jan `19:00 WIB` — `pending`)
     - `B2-IG7` (`reels_b2_ig7_siap_senin_15m-1080p.mp4` — 40,93 dtk, 4,23 MB, Sab 2 Jan `19:00 WIB` — `pending`)
-  - **Tindak Lanjut Komentar:** `@ojek_payuung` (`"mau"` di IG) sudah **selesai dibalas & DM dikirim (`resolved` di Repliz)** oleh user. Komentar baru `pending` di Threads yang perlu dicek: `@imron_juna` (`[2026-12-30]: "Buat SMP ada kah"`).
+  - **Tindak Lanjut Komentar:** `@ojek_payuung` (`"mau"` di IG) sudah **selesai dibalas & DM dikirim (`resolved` di Repliz)** oleh user. Komentar Threads per 31 Des 2026 (termasuk `@imron_juna`, `@heyqiilah`, `@otomasi.ai.id`, dan diskusi sebelumnya) **sudah dijawab langsung oleh user lewat HP** *(catatan: statusnya di API Repliz bisa tetap tampil `pending` karena dibalas dari aplikasi Threads, jadi jangan dianggap belum dibalas pada evaluasi berikutnya)*.
   - **Checkpoint Berikutnya:** Minggu, 3 Jan 2027 — jalankan `konten/evaluasi_repliz.ps1` (SOP Pra-Batch) untuk mengevaluasi Batch B dan menyusun Batch A pekan pertama kerja 2027 (Senin 4 – Rabu 6 Jan 2027).
 
 ---
