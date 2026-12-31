@@ -113,16 +113,17 @@ Workspace ini terhubung langsung ke **Repliz Public API** menggunakan kredensial
   - **Rekor Baru:** Selasa, 29 Des menembus **`623 reach`** (`B1-IG1` Single Card, `B1-IG2` Carousel, `B1-IG3` Reels *1 Tab Master 2027*), disusul Rabu, 30 Des **`123 reach`** (`B1-IG4` Reels *NotebookLM* + MADRA EP 08). Senin, 28 Des hanya `11 reach` (`IG5` promosi langsung).
   - **Konversi Lead Pertama IG:** `@ojek_payuung` berkomentar **`"mau"`** pada `B1-IG3` (29 Des) — masih berstatus `pending`, perlu dibalas & dikirim tautan paket `Sistem_Rekap_2027`.
 - **Performa Threads (`@elekngganteng`):** Followers `27` *(+1)* | 30d Views `6.593` | Likes `73` *(+9)* | Replies `49` | Reposts `5`. Batch A stabil di `386` (Sen), `220` (Sel), `155` (Rab) views — masih di bawah puncak `T3` (24 Des, `3.073 views`). Komentar organik baru (`@heyqiilah` soal *alur kerja*, `@otomasi.ai.id` soal *jembatan AI → tabel*) masih `pending` dan sudah dijadikan bahan utama Batch B.
-- **Aset Lead Magnet Baru (Lokal, Sengaja Belum Di-commit):** Folder `konten/lead_magnet_rekap_2027/` berisi `Sistem_Rekap_2027.xlsx`, `Sistem_Rekap_2027_AppsScript.gs` (auto-timestamp + menu custom `⚡ Rekap 2027` + 1-klik ekspor PDF ke Drive), dan `Paket_Gratis_Sistem_Rekap_2027_dan_10_Prompt_AI.pdf` — *halaman Lynk.id masih disusun user, sehingga folder lokal tidak di-push ke repo publik*.
-- **Status Batch Aktif (Batch B: Kam 31 Des 2026 – Sab 2 Jan 2027 — 100% Terjadwal: `17/17` konten baru + `4` MADRA EP 09 = `21/21` slot `pending` di Repliz):**
-  - **Threads (8/8 terjadwal `pending`):** `B2-T1` s.d. `B2-T8` (Kam `12:00/16:00/20:00`, Jum `13:00/20:00`, Sab `08:00/13:00/20:00 WIB`).
-  - **LinkedIn (2/2 terjadwal `pending`):** `B2-L1` (Kam `12:00 WIB`) & `B2-L2` (Sab `08:00 WIB`).
-  - **Instagram Feed Statis (4/4 terjadwal `pending`, 14 PNG di GitHub Raw):** `B2-IG1` Single Card (Kam `13:30`), `B2-IG2` Carousel 6-Slide (Kam `16:30`), `B2-IG5` Single Card (Sab `08:00`), `B2-IG6` Carousel 6-Slide (Sab `13:30`).
-  - **Instagram Reels (3/3 diekspor `1080p` via Motlab, di-host di GitHub Raw, dan terjadwal `pending` di Repliz):**
-    - `B2-IG3` (`reels_b2_ig3_rekap_2027-1080p.mp4` — 44,67 dtk, 5,56 MB, Kam 31 Des `19:30 WIB`)
-    - `B2-IG4` (`reels_b2_ig4_ai_ke_tabel-1080p.mp4` — 35,57 dtk, 4,50 MB, Jum 1 Jan `19:00 WIB`)
-    - `B2-IG7` (`reels_b2_ig7_siap_senin_15m-1080p.mp4` — 40,93 dtk, 4,23 MB, Sab 2 Jan `19:00 WIB`)
-  - **Komentar `@ojek_payuung` (`"mau"` di IG):** sengaja belum dibalas karena halaman Lynk.id masih disusun user.
+- **Aset Lead Magnet Baru (Lokal, Belum Di-commit):** Folder `konten/lead_magnet_rekap_2027/` berisi `Sistem_Rekap_2027.xlsx`, `Sistem_Rekap_2027_AppsScript.gs` (auto-timestamp + menu custom `⚡ Rekap 2027` + 1-klik ekspor PDF ke Drive), dan `Paket_Gratis_Sistem_Rekap_2027_dan_10_Prompt_AI.pdf` — *distribusi lewat halaman Lynk.id sudah disiapkan user; folder lokal tetap belum di-commit ke repo publik*.
+- **Status Batch Aktif (Batch B: Kam 31 Des 2026 – Sab 2 Jan 2027 — Hari 1 `7/7` Sukses Tayang, Sisa `14` Slot `pending`):**
+  - **Progres Tayang (Diperbarui 31 Des 2026 `22:26 WIB`):** Seluruh **7/7 slot Kam 31 Des sukses tayang (`success`, `0` gagal)** termasuk `B2-IG3` Reels 1080p (`19:30 WIB`). Tersisa **14 slot `pending`** di Batch B untuk Jum 1 Jan – Sab 2 Jan (`10` konten baru + `4` MADRA EP 09), sehingga total antrean `pending` di 3 akun fokus = **26** (termasuk `12` slot MADRA EP 10–12).
+  - **Threads (8/8 terjadwal):** `B2-T1`..`B2-T3` tayang `success`; `B2-T4`..`B2-T8` `pending` (Jum `13:00/20:00`, Sab `08:00/13:00/20:00 WIB`).
+  - **LinkedIn (2/2 terjadwal):** `B2-L1` tayang `success`; `B2-L2` `pending` (Sab `08:00 WIB`).
+  - **Instagram Feed Statis (4/4 terjadwal, 14 PNG di GitHub Raw):** `B2-IG1` & `B2-IG2` tayang `success`; `B2-IG5` (Sab `08:00`) & `B2-IG6` (Sab `13:30`) `pending`.
+  - **Instagram Reels (3/3 diekspor `1080p` via Motlab, di-host di GitHub Raw):**
+    - `B2-IG3` (`reels_b2_ig3_rekap_2027-1080p.mp4` — 44,67 dtk, 5,56 MB, Kam 31 Des `19:30 WIB` — **`success`**)
+    - `B2-IG4` (`reels_b2_ig4_ai_ke_tabel-1080p.mp4` — 35,57 dtk, 4,50 MB, Jum 1 Jan `19:00 WIB` — `pending`)
+    - `B2-IG7` (`reels_b2_ig7_siap_senin_15m-1080p.mp4` — 40,93 dtk, 4,23 MB, Sab 2 Jan `19:00 WIB` — `pending`)
+  - **Tindak Lanjut Komentar:** `@ojek_payuung` (`"mau"` di IG) sudah **selesai dibalas & DM dikirim (`resolved` di Repliz)** oleh user. Komentar baru `pending` di Threads yang perlu dicek: `@imron_juna` (`[2026-12-30]: "Buat SMP ada kah"`).
   - **Checkpoint Berikutnya:** Minggu, 3 Jan 2027 — jalankan `konten/evaluasi_repliz.ps1` (SOP Pra-Batch) untuk mengevaluasi Batch B dan menyusun Batch A pekan pertama kerja 2027 (Senin 4 – Rabu 6 Jan 2027).
 
 ---
