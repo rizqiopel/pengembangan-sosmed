@@ -1,0 +1,104 @@
+{
+  "reels_b2_ig3_rekap_2027": {
+    "total": 44.65,
+    "vo_wav_dur": 44.65,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 10.32,
+        "scene_dur": 10.62,
+        "start": 0.0,
+        "text": "STOP! Jangan bikin file rekap dua ribu dua puluh tujuh dari nol lagi. Lihat nih, begitu status diubah jadi Selesai, jam dan laporannya jalan sendiri."
+      },
+      {
+        "slug": "02-auto-timestamp",
+        "voice_dur": 11.45,
+        "scene_dur": 11.75,
+        "start": 10.62,
+        "text": "Di tab Data Master, semua tugas dan rekap sepanjang tahun masuk ke satu tabel. Begitu dropdown status diganti jadi Selesai, kolom waktu selesai otomatis terisi tanggal dan jam lewat Apps Script."
+      },
+      {
+        "slug": "03-dashboard-pdf",
+        "voice_dur": 12.38,
+        "scene_dur": 12.68,
+        "start": 22.37,
+        "text": "Di tab Ringkasan, cukup pilih bulan di dropdown, semua angka KPI dan grafik langsung berubah otomatis. Tinggal klik menu Rekap dua ribu dua puluh tujuh, satu klik laporan PDF langsung tersimpan rapi di Google Drive."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 9.0,
+        "scene_dur": 9.6,
+        "start": 35.05,
+        "text": "File Excel, kode Apps Script siap tempel, plus PDF sepuluh prompt AI-nya sudah saya bundling gratis. Simpan videonya dan komen MAU di bawah ya!"
+      }
+    ]
+  },
+  "reels_b2_ig4_ai_ke_tabel": {
+    "total": 35.57,
+    "vo_wav_dur": 35.58,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 5.9,
+        "scene_dur": 6.2,
+        "start": 0.0,
+        "text": "STOP copy paste hasil AI ke Google Sheets satu baris satu baris. Itu buang waktu banget!"
+      },
+      {
+        "slug": "02-before-mess",
+        "voice_dur": 9.86,
+        "scene_dur": 10.16,
+        "start": 6.2,
+        "text": "Biasanya kita minta AI bikin daftar jadwal atau tugas, hasilnya malah poin-poin dengan pembuka panjang. Pas ditempel ke Sheets, semuanya numpuk berantakan di kolom A."
+      },
+      {
+        "slug": "03-after-table-gemini",
+        "voice_dur": 12.14,
+        "scene_dur": 12.44,
+        "start": 16.36,
+        "text": "Cukup tambahkan kalimat ini di akhir prompt: buat dalam bentuk tabel tanpa teks pembuka atau penutup. Sekali tempel langsung terpisah rapi per kolom! Atau di Gemini, tinggal klik tombol Export to Sheets."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 6.17,
+        "scene_dur": 6.77,
+        "start": 28.8,
+        "text": "Simpan trik simpel ini biar kerjaan minggu depan jauh lebih cepat, dan bagikan ke teman yang masih sering lembur rapihin tabel!"
+      }
+    ]
+  },
+  "reels_b2_ig7_siap_senin_15m": {
+    "total": 40.91,
+    "vo_wav_dur": 40.91,
+    "scenes": [
+      {
+        "slug": "01-hook",
+        "voice_dur": 6.79,
+        "scene_dur": 7.09,
+        "start": 0.0,
+        "text": "STOP! Jangan masuk kerja Senin empat Januari nanti sambil buka sepuluh tab berantakan dan bingung mulai dari mana."
+      },
+      {
+        "slug": "02-min-1-10",
+        "voice_dur": 13.44,
+        "scene_dur": 13.74,
+        "start": 7.09,
+        "text": "Pakai alur lima belas menit ini. Menit satu sampai lima, upload PDF proker atau silabus ke NotebookLM untuk ambil daftar deadline Januari yang akurat. Menit enam sampai sepuluh, pindahkan ke satu Tab Master di Google Sheets."
+      },
+      {
+        "slug": "03-min-11-15",
+        "voice_dur": 11.09,
+        "scene_dur": 11.39,
+        "start": 20.83,
+        "text": "Terakhir, menit sebelas sampai lima belas, simpan satu template prompt rutin mingguan pakai rumus peran, tugas, dan format di catatan. Jadi Senin pagi tinggal ganti isi dalam kurung."
+      },
+      {
+        "slug": "04-cta",
+        "voice_dur": 8.09,
+        "scene_dur": 8.69,
+        "start": 32.22,
+        "text": "Lima belas menit sekarang bisa hemat berjam-jam minggu depan. Simpan video ini dan bagikan ke rekan kerja atau grup guru biar Senin nanti lebih tenang!"
+      }
+    ]
+  }
+}

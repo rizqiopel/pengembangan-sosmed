@@ -1,0 +1,62 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-min-1-10.html",
+    "scenes/03-min-11-15.html",
+    "scenes/04-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 6.97,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 20.71,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 32.1,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/thud.wav",
+      "start": 2.1,
+      "volume": 0.42
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 7.29,
+      "volume": 0.24
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 15.09,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 23.63,
+      "volume": 0.24
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 28.33,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 32.97,
+      "volume": 0.28
+    }
+  ]
+}

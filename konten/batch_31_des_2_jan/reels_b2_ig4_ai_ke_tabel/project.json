@@ -1,0 +1,62 @@
+{
+  "fps": 30,
+  "qp": 20,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-before-mess.html",
+    "scenes/03-after-table-gemini.html",
+    "scenes/04-cta.html"
+  ],
+  "audio": [
+    {
+      "file": "audio/vo.wav",
+      "start": 0,
+      "volume": 1.0
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 6.08,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 16.24,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/whoosh.wav",
+      "start": 28.68,
+      "volume": 0.2
+    },
+    {
+      "file": "audio/thud.wav",
+      "start": 1.9,
+      "volume": 0.42
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 11.7,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/thud.wav",
+      "start": 13.6,
+      "volume": 0.3
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 21.56,
+      "volume": 0.28
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 25.56,
+      "volume": 0.32
+    },
+    {
+      "file": "audio/pop.wav",
+      "start": 29.45,
+      "volume": 0.28
+    }
+  ]
+}

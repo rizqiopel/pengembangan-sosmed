@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>B2-IG7 Scene 2 - Menit 1-10</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script>
+window._motlabReadyResolve = null;
+window.ready = new Promise(r => { window._motlabReadyResolve = r; });
+</script>
+<script type="module">
+import { ease, spring, prog, lerp, clamp } from '/__motlab/motion.js';
+import { camera } from '/__motlab/camera.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search), SCALE = parseFloat(params.get('scale') || '1');
+const cv = document.querySelector('#c'), ctx = cv.getContext('2d');
+cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+
+const outCubic = ease.outCubic;
+const outBack = ease.outBack;
+const inOutCubic = ease.inOutCubic;
+
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function wrapLines(g, text, maxW) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (g.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(g, text, x, y, maxW, lineH, align = 'left') {
+  g.textAlign = align;
+  const lines = wrapLines(g, text, maxW);
+  lines.forEach((ln, i) => g.fillText(ln, x, y + i * lineH));
+  return lines.length * lineH;
+}
+
+function drawDarkBg(g, accentRgba) {
+  g.fillStyle = '#111318';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const rg = g.createRadialGradient(W * 0.5, 380, 40, W * 0.5, 380, 780);
+  rg.addColorStop(0, accentRgba);
+  rg.addColorStop(1, 'rgba(17,19,24,0)');
+  g.fillStyle = rg;
+  g.fillRect(-120, -120, W + 240, H + 240);
+}
+
+function drawLightBg(g, warm = false) {
+  g.fillStyle = warm ? '#F5F2EA' : '#F2F5F9';
+  g.fillRect(-120, -120, W + 240, H + 240);
+  const lg = g.createLinearGradient(0, 0, 0, 520);
+  lg.addColorStop(0, warm ? '#EDE8DA' : '#E6EEF8');
+  lg.addColorStop(1, warm ? 'rgba(245,242,234,0)' : 'rgba(242,245,249,0)');
+  g.fillStyle = lg;
+  g.fillRect(-120, -120, W + 240, 640);
+}
+
+function drawTopHud(g, tag, isDark, sceneIdx, sceneCount, t, total, accentHex) {
+  g.fillStyle = isDark ? '#111318' : '#F2F5F9';
+  g.fillRect(0, 0, W, 246);
+
+  const barX = 76, barW = W - 152, gap = 10;
+  const segW = (barW - gap * (sceneCount - 1)) / sceneCount;
+  for (let i = 0; i < sceneCount; i++) {
+    const sx = barX + i * (segW + gap);
+    roundRect(g, sx, 148, segW, 8, 4);
+    g.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)';
+    g.fill();
+    const p = i < sceneIdx ? 1 : (i === sceneIdx ? clamp(t / total) : 0);
+    if (p > 0) {
+      roundRect(g, sx, 148, segW * p, 8, 4);
+      g.fillStyle = accentHex;
+      g.fill();
+    }
+  }
+
+  g.font = '800 24px "Segoe UI", system-ui, sans-serif';
+  const tw = g.measureText(tag).width;
+  roundRect(g, 76, 184, tw + 40, 48, 10);
+  if (isDark) {
+    g.fillStyle = 'rgba(239,68,68,0.22)';
+    if (accentHex === '#F59E0B') g.fillStyle = 'rgba(245,158,11,0.22)';
+  } else {
+    g.fillStyle = accentHex === '#0284C7' ? '#E0F2FE' : (accentHex === '#D97706' ? '#FEF3C7' : '#DCFCE7');
+  }
+  g.fill();
+
+  g.fillStyle = isDark ? (accentHex === '#F59E0B' ? '#FCD34D' : '#FCA5A5') : accentHex;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(tag, 96, 208);
+
+  g.textAlign = 'right';
+  g.fillStyle = isDark ? 'rgba(241,245,249,0.78)' : '#475569';
+  g.font = '700 25px "Segoe UI", system-ui, sans-serif';
+  g.fillText('@elekngganteng', W - 76, 208);
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+}
+
+function drawCaptionBar(g, text, isDark, accentHex) {
+  const bx = 76, by = 1475, bw = 825, bh = 122;
+  roundRect(g, bx, by, bw, bh, 20);
+  g.fillStyle = isDark ? 'rgba(15,23,42,0.94)' : '#14171A';
+  g.fill();
+  g.strokeStyle = accentHex;
+  g.lineWidth = 3;
+  g.stroke();
+
+  g.fillStyle = '#F8FAFC';
+  g.font = '700 27px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, text, bx + 26, by + 48, bw - 52, 36, 'left');
+}
+
+function drawCursor(g, x, y, clickK = 0) {
+  g.save();
+  g.translate(x, y);
+  if (clickK > 0 && clickK < 1) {
+    const r = lerp(12, 58, outCubic(clickK));
+    g.beginPath();
+    g.arc(4, 4, r, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(16, 185, 129, ${1 - clickK})`;
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  const sc = clickK > 0 && clickK < 0.35 ? 0.85 : 1.0;
+  g.scale(sc, sc);
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(0, 46);
+  g.lineTo(13, 35);
+  g.lineTo(23, 54);
+  g.lineTo(32, 49);
+  g.lineTo(22, 31);
+  g.lineTo(37, 31);
+  g.closePath();
+  g.fillStyle = '#111827';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = '#FFFFFF';
+  g.stroke();
+  g.restore();
+}
+
+const B = { m1: 0.2, arrow: 7.4, m2: 8.0, END: 13.74 };
+window.EVENTS = [{ name: 'pop', t: B.m1 }, { name: 'pop', t: B.m2 }];
+
+function draw(g, t) {
+  drawLightBg(g, false);
+  drawTopHud(g, 'ALUR 15 MENIT • TAHAP 1 & 2', false, 1, 4, t, B.END, '#0284C7');
+
+  g.fillStyle = '#0F172A'; g.font = '900 48px "Segoe UI", system-ui, sans-serif';
+  drawWrapped(g, 'Rapikan Dulu Dokumen & Target Januari (10 Menit)', 76, 304, W - 160, 58);
+
+  // Timeline stepper pills (wide, centered, zero overflow)
+  roundRect(g, 76, 444, 448, 56, 999);
+  g.fillStyle = '#0284C7'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '900 20.5px "Segoe UI", "Segoe UI Emoji", sans-serif';
+  g.textAlign = 'center';
+  g.fillText('⏱️ MENIT 1–5: NOTEBOOKLM', 76 + 224, 479);
+
+  roundRect(g, 548, 444, 448, 56, 999);
+  g.fillStyle = t >= B.m2 ? '#059669' : '#CBD5E1'; g.fill();
+  g.fillStyle = t >= B.m2 ? '#FFFFFF' : '#475569'; g.font = '900 20.5px "Segoe UI", "Segoe UI Emoji", sans-serif';
+  g.fillText('⏱️ MENIT 6–10: 1 TAB MASTER', 548 + 224, 479);
+  g.textAlign = 'left';
+
+  // Step 1 Card: NotebookLM
+  const k1 = outBack(prog(t, B.m1, B.m1 + 0.42));
+  g.save(); g.globalAlpha = clamp(k1);
+  roundRect(g, 76, 526, W - 160, 320, 22);
+  g.fillStyle = '#FFFFFF'; g.fill();
+  g.strokeStyle = '#0284C7'; g.lineWidth = 3.5; g.stroke();
+  g.fillStyle = '#0369A1'; g.font = '900 26px "Segoe UI", sans-serif';
+  g.fillText('📘 1. Upload PDF Proker / Silabus ke NotebookLM', 108, 582);
+  g.fillStyle = '#334155'; g.font = '700 23px "Segoe UI", sans-serif';
+  g.fillText('Tanya: "Ambil daftar prioritas & deadline bulan Januari."', 108, 632);
+
+  roundRect(g, 108, 666, W - 224, 146, 14);
+  g.fillStyle = '#F0F9FF'; g.fill();
+  g.fillStyle = '#0F172A'; g.font = '700 22px "Segoe UI", sans-serif';
+  g.fillText('• 08 Jan — Rapat Koordinasi Semester Genap  ', 132, 718);
+  roundRect(g, 740, 694, 52, 34, 8); g.fillStyle = '#0284C7'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '900 18px sans-serif'; g.fillText('[1]', 754, 717);
+  g.fillStyle = '#0F172A'; g.font = '700 22px "Segoe UI", sans-serif';
+  g.fillText('• 15 Jan — Finalisasi Perangkat Ajar / Kas  ', 132, 770);
+  roundRect(g, 740, 746, 52, 34, 8); g.fillStyle = '#0284C7'; g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = '900 18px sans-serif'; g.fillText('[2]', 754, 769);
+  g.restore();
+
+  if (t >= B.arrow) {
+    g.fillStyle = '#059669'; g.font = '900 38px sans-serif';
+    g.textAlign = 'center';
+    g.fillText('↓  Export to Sheets  ↓', W/2, 902);
+    g.textAlign = 'left';
+  }
+
+  // Step 2 Card: 1 Tab Master
+  if (t >= B.m2) {
+    const k2 = outBack(prog(t, B.m2, B.m2 + 0.42));
+    g.save(); g.globalAlpha = clamp(k2);
+    roundRect(g, 76, 932, W - 160, 310, 22);
+    g.fillStyle = '#FFFFFF'; g.fill();
+    g.strokeStyle = '#059669'; g.lineWidth = 3.5; g.stroke();
+    g.fillStyle = '#065F46'; g.font = '900 26px "Segoe UI", sans-serif';
+    g.fillText('⊞ 2. Masukkan ke 1 Tab Master Google Sheets', 108, 988);
+    g.fillStyle = '#E2E8F0'; g.fillRect(108, 1020, W - 224, 48);
+    g.fillStyle = '#1E293B'; g.font = '800 20px "Segoe UI", sans-serif';
+    g.fillText('Deadline', 128, 1052);
+    g.fillText('Target Januari 2027', 300, 1052);
+    g.fillText('Status', 736, 1052);
+
+    const rows = [
+      ['08/01/2027', 'Rapat Koordinasi Awal', 'Belum'],
+      ['15/01/2027', 'Finalisasi Perangkat / Kas', 'Proses'],
+    ];
+    rows.forEach((r, i) => {
+      const ry = 1072 + i * 68;
+      g.fillStyle = i === 0 ? '#FFFFFF' : '#F8FAFC';
+      g.fillRect(108, ry, W - 224, 68);
+      g.fillStyle = '#0F172A'; g.font = '700 21px "Segoe UI", sans-serif';
+      g.fillText(r[0], 128, ry + 42);
+      g.fillText(r[1], 300, ry + 42);
+      roundRect(g, 728, ry + 15, 118, 38, 8);
+      g.fillStyle = i === 0 ? '#F1F5F9' : '#FEF3C7'; g.fill();
+      g.fillStyle = i === 0 ? '#475569' : '#92400E'; g.font = '800 18px sans-serif';
+      g.fillText(r[2], 750, ry + 41);
+    });
+    g.restore();
+  }
+
+  drawCaptionBar(g, 'Menit 1–5 NotebookLM (akurat + kutipan) → Menit 6–10 masuk 1 Tab Master.', false, '#0284C7');
+}
+
+window.TOTAL = B.END;
+window.renderAt = function(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  draw(ctx, clamp(t, 0, B.END));
+};
+if (params.has('t')) window.renderAt(parseFloat(params.get('t')));
+document.fonts.ready.catch(() => {}).then(() => {
+  if (window._motlabReadyResolve) window._motlabReadyResolve(true);
+});
+</script></body></html>
